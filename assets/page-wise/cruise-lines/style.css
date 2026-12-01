@@ -1,0 +1,58 @@
+/* ========== Cruise Lines & Ships page ========== */
+.page_banner .eyebrow { color: var(--color-accent); }
+@media (max-width: 991px) { .page_banner::after { background: linear-gradient(180deg, rgba(11, 31, 58, .9) 0%, rgba(11, 31, 58, .78) 100%); } }
+
+/* ========== Jump nav (sticky under header) ========== */
+.line_jump { position: sticky; top: var(--header-h); z-index: 1010; background: var(--color-white); border-bottom: 1px solid var(--Gray-Mode-100); box-shadow: var(--shadow-sm); }
+.jump_list { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.jump_list::-webkit-scrollbar { display: none; }
+.jump_list a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 14px; white-space: nowrap; font-weight: 500; font-size: var(--fs-sm); color: var(--Gray-Mode-700); border-bottom: 3px solid transparent; }
+.jump_list a:hover { color: var(--color-secondary); }
+.jump_list a.active { color: var(--color-secondary); border-bottom-color: var(--color-accent); font-weight: 600; }
+.line_section, #compare { scroll-margin-top: calc(var(--header-h) + 56px); }
+
+/* ========== Line section ========== */
+.line_section { padding: var(--section-gap) 0; border-top: 4px solid var(--line-color, var(--color-secondary)); }
+.line_intro { display: flex; flex-direction: column; gap: 12px; }
+.line_logo_lg { width: 200px; height: auto; border-radius: var(--radius-md); border: 1px solid var(--Gray-Mode-100); box-shadow: var(--shadow-sm); background: var(--color-white); }
+.line_tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.line_intro h2 { font-size: var(--fs-3xl); }
+.line_rating { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+.line_intro > p { color: var(--Gray-Mode-700); margin: 0; }
+.line_highlights { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.line_highlights li { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-sm); color: var(--Gray-Mode-700); }
+.line_highlights .ic { margin-top: 3px; }
+.line_facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 0; padding: 12px 16px; border-radius: var(--radius-md); background: var(--color-white); border: 1px solid var(--Gray-Mode-100); }
+.line_facts dt { font-size: var(--fs-xs); color: var(--Gray-Mode-600); font-weight: 500; }
+.line_facts dd { margin: 0; font: 700 var(--fs-lg)/1.2 var(--font-primary); color: var(--color-primary); }
+.best_for { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-sm); margin: 0; color: var(--Gray-Mode-700); }
+.best_for .ic { margin-top: 3px; }
+.best_for strong { color: var(--color-primary); }
+.line_intro .btn { align-self: flex-start; }
+.ships_title { display: flex; align-items: center; gap: 8px; font-size: var(--fs-lg); margin-bottom: 16px; }
+.ships_title .text_muted { font-weight: 400; font-size: var(--fs-sm); }
+
+/* ========== Ship card ========== */
+.ship_card { background: var(--color-white); border: 1px solid var(--Gray-Mode-100); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; height: 100%; display: flex; flex-direction: column; transition: var(--transition); }
+.ship_card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.ship_card .sc_media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--Gray-Mode-100); }
+.ship_card .sc_media img { width: 100%; height: 100%; object-fit: cover; }
+.ship_card .sc_year { position: absolute; top: 12px; left: 12px; }
+.ship_card .sc_body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.ship_card h4 { font: 700 var(--fs-xl)/1.2 var(--font-heading); }
+.ship_specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0; background: var(--Gray-Mode-100); border: 1px solid var(--Gray-Mode-100); border-radius: var(--radius-md); overflow: hidden; }
+.ship_specs div { background: var(--Gray-Mode-25); padding: 8px 10px; }
+.ship_specs dt { font-size: var(--fs-xs); color: var(--Gray-Mode-600); font-weight: 500; }
+.ship_specs dd { margin: 0; font-size: var(--fs-sm); font-weight: 600; color: var(--color-primary); }
+.amen_list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.amen_list li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--color-secondary-100); color: var(--color-secondary-600); font-size: var(--fs-xs); font-weight: 500; }
+
+/* ========== Comparison table ========== */
+.compare_wrap { position: relative; border: 1px solid var(--Gray-Mode-100); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-sm); }
+.compare_table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: var(--fs-sm); }
+.compare_table th, .compare_table td { padding: 12px 16px; border-bottom: 1px solid var(--Gray-Mode-100); vertical-align: middle; text-align: left; }
+.compare_table thead th { background: var(--color-primary); color: var(--color-white); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.compare_table tbody tr:last-child th, .compare_table tbody tr:last-child td { border-bottom: 0; }
+.compare_table tbody tr:hover { background: var(--Gray-Mode-25); }
+.cmp_line { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--color-primary); min-height: 44px; }
+.cmp_line img { width: 80px; height: 30px; border-radius: 6px; border: 1px solid var(--Gray-Mode-100); }

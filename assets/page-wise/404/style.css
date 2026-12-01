@@ -1,0 +1,25 @@
+/* =====================================================================
+   404 page
+   ===================================================================== */
+.nf_hero { position: relative; isolation: isolate; background: var(--color-primary); color: var(--color-white); padding: 48px 0 40px; overflow: visible; }
+.nf_hero .nf_bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; z-index: -2; }
+.nf_hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 31, 58, .55) 0%, rgba(11, 31, 58, .85) 100%); }
+.nf_copy { max-width: 620px; margin-bottom: 28px; }
+.nf_copy .eyebrow { color: var(--color-accent); }
+.nf_copy h1 { color: var(--color-white); margin: 6px 0 12px; }
+.nf_copy p { color: rgba(255, 255, 255, .88); font-size: var(--fs-md); margin: 0; }
+.nf_search { position: relative; z-index: 5; }
+@media (min-width: 992px) {
+  .nf_hero { padding: 96px 0 80px; min-height: 520px; }
+  .nf_hero::after { background: linear-gradient(90deg, rgba(11, 31, 58, .92) 0%, rgba(11, 31, 58, .6) 55%, rgba(11, 31, 58, .2) 100%); }
+}
+
+.nf_links_title { font-size: var(--fs-2xl); margin-bottom: 20px; }
+.nf_links { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 576px) { .nf_links { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 992px) { .nf_links { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.nf_links a { display: flex; align-items: center; gap: 14px; padding: 16px; min-height: 72px; border-radius: var(--radius-lg); border: 1px solid var(--Gray-Mode-100); background: var(--color-white); box-shadow: var(--shadow-sm); color: var(--color-primary); transition: var(--transition); }
+.nf_links a:hover { border-color: var(--color-secondary); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.nf_links .ic { width: 40px; height: 40px; padding: 10px; border-radius: var(--radius-md); background: var(--color-secondary-100); box-sizing: border-box; }
+.nf_links strong { display: block; font-weight: 600; }
+.nf_links small { color: var(--Gray-Mode-600); font-size: var(--fs-sm); }
