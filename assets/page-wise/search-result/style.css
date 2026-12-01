@@ -5,10 +5,8 @@
 
 /* ========== Banner + compact search ========== */
 /* @critical */
-@media (prefers-reduced-motion: no-preference) {
-  body[data-page="search-result"] main { animation: srPageFadeIn var(--dur-base) var(--ease-out) both; }
-}
-@keyframes srPageFadeIn { from { opacity: 0; } }
+/* Page fade-in comes from the global "main" rule (02-base.css). Never add an animation/transform/filter
+   with a persistent fill to <main> here – it traps the fixed filter drawer under the backdrop. */
 /* Banner must not clip the travellers popover of the search widget */
 .sr_banner { overflow: visible; z-index: 5; padding: 28px 0 24px; }
 .sr_banner .banner_bg { overflow: hidden; }
@@ -33,7 +31,7 @@
 
 /* ========== Filter sidebar (drawer by default, static sidebar ≥992px) ========== */
 .filter_sidebar {
-  position: fixed; top: 0; bottom: 0; left: 0; z-index: 1050; width: min(92vw, 380px);
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: var(--z-drawer); width: min(92vw, 380px);
   background: var(--color-white); display: flex; flex-direction: column;
   transform: translateX(-100%); visibility: hidden; transition: transform .3s ease, visibility .3s; outline: none;
 }
@@ -173,13 +171,18 @@
 .sr_mobile_bar { gap: 10px; }
 .sr_mobile_bar .btn { flex: 1; min-height: 48px; padding-inline: 10px; border-radius: var(--radius-md); font-weight: 600; }
 .sr_mobile_bar .fcount { color: var(--color-secondary); }
+/* ≤399px: "Filters (n)" + icon doesn't fit beside Sort and the view toggle – drop the decorative icons, keep the label + count */
+@media (max-width: 399.98px) {
+  .sr_mobile_bar .btn { gap: 4px; padding-inline: 8px; }
+  .sr_mobile_bar .btn > .ic { display: none; }
+}
 .sr_mobile_view { display: flex; flex: 0 0 auto; gap: 4px; }
 .sr_mobile_view .icon_btn { width: 44px; height: 48px; border-radius: var(--radius-md); transition: transform var(--dur-fast) var(--ease-out), background-color var(--transition), border-color var(--transition); }
 .sr_mobile_view .icon_btn:active { transform: scale(.94); }
 .sort_sheet {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1050; background: var(--color-white);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sheet); background: var(--color-white);
   border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-lg); outline: none;
-  transform: translateY(100%); visibility: hidden; transition: transform .3s ease, visibility .3s; max-height: 85vh; display: flex; flex-direction: column;
+  transform: translateY(100%); visibility: hidden; transition: transform .3s ease, visibility .3s; max-height: 85vh; max-height: 85dvh; display: flex; flex-direction: column;
 }
 .sort_sheet.open { transform: none; visibility: visible; }
 .sort_sheet .ss_body { border: 0; margin: 0; padding: 8px 20px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; }

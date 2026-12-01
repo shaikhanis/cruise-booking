@@ -277,7 +277,9 @@
       }
     });
     this.root.addEventListener('keydown', function (event) {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      // only slide when focus is on the carousel itself – never steal arrows from the search widget / pickers inside the hero
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest('input,textarea,select,[contenteditable="true"],.hero_search,.search_widget,.tc_field,.tc_popover,[role="listbox"],[role="grid"]')) return;
       if (event.key === 'ArrowRight') { event.preventDefault(); self.$carousel.trigger('next.owl.carousel', [self.options.speed]); }
       else if (event.key === 'ArrowLeft') { event.preventDefault(); self.$carousel.trigger('prev.owl.carousel', [self.options.speed]); }
     });

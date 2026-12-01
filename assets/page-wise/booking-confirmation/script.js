@@ -17,6 +17,7 @@ $(function () {
     return e.charAt(0) + '•••' + e.slice(at);
   }
   function maskPhone(p) {
+    if (/•/.test(String(p || ''))) return String(p); // already masked at checkout
     p = String(p || '').replace(/\D/g, '');
     return p.length > 4 ? p.slice(0, -4).replace(/\d/g, '•') + p.slice(-4) : p;
   }

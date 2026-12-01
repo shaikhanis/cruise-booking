@@ -46,9 +46,10 @@
   .btn_light:hover { border-color: var(--color-secondary); color: var(--color-secondary); }
   .btn_ghost_white:hover { background: var(--color-white); color: var(--color-primary); }
   .icon_btn:hover { border-color: var(--color-secondary); background: var(--color-secondary-100); }
+  /* inside (hover: hover) – on touch a sticky :hover would turn the icon white on a transparent button */
+  .btn_outline:hover img.ic { filter: brightness(0) invert(1); }
 }
 .btn:active { transform: translate3d(0, 1px, 0) scale(.98); }
-.btn_outline:hover img.ic { filter: brightness(0) invert(1); }
 .btn_link { background: none; border: 0; padding: 0; min-height: 44px; color: var(--color-secondary); font-weight: var(--fw-medium); }
 .btn_link:hover { color: var(--color-primary); text-decoration: underline; }
 .btn:disabled, .btn.disabled, .btn[aria-disabled="true"] { background: var(--Gray-Mode-200); color: var(--Gray-Mode-600); border-color: transparent; cursor: not-allowed; box-shadow: none; transform: none; }
@@ -250,11 +251,14 @@ textarea.form-control.is-invalid { background-position: right 12px top 12px; }
 .empty_state p { color: var(--Gray-Mode-600); max-width: 460px; margin: 0 auto 16px; }
 
 /* ========== Feedback & utilities ========== */
-.back_toTop { position: fixed; right: 16px; bottom: 16px; z-index: var(--z-sticky); width: 48px; height: 48px; border-radius: 50%; border: 0; color: var(--color-primary); background: var(--color-accent); box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transform: translate3d(0, 12px, 0); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); cursor: pointer; }
+.back_toTop { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: var(--z-sticky); width: 48px; height: 48px; border-radius: 50%; border: 0; color: var(--color-primary); background: var(--color-accent); box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transform: translate3d(0, 12px, 0); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); cursor: pointer; }
 .back_toTop.show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-body.has_sticky_bar .back_toTop { bottom: 88px; }
-.toast_wrap { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: var(--z-toast); display: grid; gap: 8px; width: min(92vw, 420px); pointer-events: none; }
+/* clear the sticky bar (68px + iPhone home-indicator inset) */
+body.has_sticky_bar .back_toTop { bottom: calc(84px + env(safe-area-inset-bottom)); }
+.toast_wrap { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: var(--z-toast); display: grid; gap: 8px; width: min(92vw, 420px); pointer-events: none; }
 .toast_msg { background: var(--color-primary); color: var(--color-white); padding: 12px 16px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); font-size: var(--fs-sm); display: flex; gap: 10px; align-items: center; animation: fadeUp var(--dur-base) var(--ease-out); pointer-events: auto; transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+body.has_sticky_bar .toast_wrap { bottom: calc(84px + env(safe-area-inset-bottom)); } /* never cover the bar's CTA */
+@media (min-width: 992px) { body.has_sticky_bar .toast_wrap { bottom: 24px; } }
 .toast_msg.is_leaving { opacity: 0; transform: translate3d(0, 8px, 0); }
 .toast_msg.success { background: var(--color-success); }
 .toast_msg.error { background: var(--color-danger); }
@@ -266,7 +270,8 @@ body.has_sticky_bar .back_toTop { bottom: 88px; }
 .summary_row.total { font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--color-primary); border-top: 1px solid var(--Gray-Mode-200); margin-top: 8px; padding-top: 12px; }
 .summary_row.discount { color: var(--color-success); }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--Gray-Mode-50); border: 1px solid var(--Gray-Mode-200); font-size: var(--fs-sm); color: var(--Gray-Mode-700); animation: popIn var(--dur-base) var(--ease-spring); }
-.chip button { border: 0; background: none; padding: 0; width: 28px; height: 28px; margin: -4px -6px -4px 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: inherit; }
+.chip button { position: relative; border: 0; background: none; padding: 0; width: 28px; height: 28px; margin: -4px -6px -4px 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: inherit; }
+.chip button::after { content: ""; position: absolute; inset: -8px; } /* 44px hit area, same visual size */
 .chip button:hover { background: var(--Gray-Mode-200); }
 .overlay_loader { position: fixed; inset: 0; z-index: var(--z-overlay); background: rgba(11, 31, 58, .8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--color-white); text-align: center; padding: 24px; animation: fadeIn var(--dur-base) var(--ease-out); }
 .spinner { width: 56px; height: 56px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, .25); border-top-color: var(--color-accent); animation: spin 1s linear infinite; }

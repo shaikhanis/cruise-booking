@@ -257,6 +257,10 @@ Lighthouse was **not run** in this environment, because the CLI needs a network 
 
 ## 8. Notes and known limitations
 
+- **Overlay rule (do not break):** never give `<main>` (or any ancestor of a drawer, sheet or calendar) a `transform`, `filter`, `will-change`, or an animation whose fill persists. That makes it a stacking context, and every `position: fixed` overlay inside it renders *under* the body-level backdrop, header and sticky bars. This is what broke the mobile SRP filter drawer. The page fade-in in `02-base.css` is opacity-only with `fill-mode: backwards` for this reason.
+- **Popovers:** closed `.tc_popover`s carry `.is_closed` (`display: none`) so they can never widen the page; they come back into layout only while opening or open.
+- **Storage minimisation (DPDPA):** after payment, `tcc_last_booking` keeps masked email and phone and no dates of birth. `tcc_bookings` keeps only the lead's initial and surname.
+
 - **Search results:** show six cruises initially, add three per “Load More” click, and collapse to six with “Show Less”. Desktop filters are closed by default; opening them changes the grid to two columns. The page has no pagination.
 - **Libraries:**
   - The destination, departure month, duration, port and traveller controls use local custom accessible components; no native date field or select is used in the home search widget.

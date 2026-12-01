@@ -135,7 +135,7 @@
 .pay_mobile_bar .mb_total { display: flex; flex-direction: column; line-height: 1.2; }
 .pay_mobile_bar .mb_total strong { font-size: var(--fs-lg); color: var(--color-primary); }
 .pay_mobile_bar .btn { min-width: 150px; }
-body.has_sticky_bar .footer .f_bottom { padding-bottom: 96px; }
+body.has_sticky_bar .footer .f_bottom { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 @media (min-width: 992px) { body.has_sticky_bar .footer .f_bottom { padding-bottom: 18px; } }
 
 /* ========== Loader ========== */

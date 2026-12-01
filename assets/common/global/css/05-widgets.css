@@ -60,11 +60,12 @@
   opacity: 0; visibility: hidden; transform: translate3d(0, -8px, 0) scale(.98); transform-origin: top left;
   transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
 }
+.tc_popover.is_closed { display: none; } /* fully closed: no layout box, so it can never cause horizontal overflow */
 .tc_popover.align_right { left: auto; right: 0; transform-origin: top right; }
 .tc_popover.is_open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .tc_sheet_head { display: none; }
 .tc_popover.as_sheet {
-  position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-width: none; min-width: 0; max-height: 88vh;
+  position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%; max-width: none; min-width: 0; max-height: 88vh; max-height: 88dvh;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0; z-index: var(--z-sheet); display: flex; flex-direction: column;
   transform: translate3d(0, 100%, 0); opacity: 1; transition: transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
   padding-bottom: env(safe-area-inset-bottom);
@@ -74,8 +75,8 @@
 .tc_popover.as_sheet .tc_sheet_head::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--Gray-Mode-200); }
 .tc_sheet_head h2 { font: var(--fw-semibold) var(--fs-md)/1.3 var(--font-primary); color: var(--color-primary); margin: 10px 0 0; }
 .tc_popover.as_sheet .tc_pop_body { overflow-y: auto; overscroll-behavior: contain; }
-.tc_sheet_backdrop { position: fixed; inset: 0; background: var(--overlay); z-index: calc(var(--z-sheet) - 1); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
-.tc_sheet_backdrop.show { opacity: 1; }
+.tc_sheet_backdrop { position: fixed; inset: 0; background: var(--overlay); z-index: calc(var(--z-sheet) - 1); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out); }
+.tc_sheet_backdrop.show { opacity: 1; pointer-events: auto; }
 
 /* ========== Listbox (custom select) ========== */
 .tc_select_search { position: relative; padding: 12px 12px 4px; }
@@ -129,7 +130,7 @@
 .counter_row .lbl strong { display: block; font-weight: var(--fw-semibold); font-size: var(--fs-base); color: var(--Gray-Mode-950); }
 .counter_row .lbl span { font-size: var(--fs-xs); color: var(--Gray-Mode-600); }
 .counter { display: inline-flex; align-items: center; gap: 8px; }
-.counter button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--Gray-Mode-300); background: var(--color-white); color: var(--color-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast), background-color var(--dur-fast); }
+.counter button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--Gray-Mode-300); background: var(--color-white); color: var(--color-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast), background-color var(--dur-fast); }
 .counter button:hover:not(:disabled) { border-color: var(--color-secondary); background: var(--color-secondary-100); }
 .counter button:active:not(:disabled) { transform: scale(.9); }
 .counter button:disabled { opacity: .35; cursor: not-allowed; }

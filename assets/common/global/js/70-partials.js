@@ -96,11 +96,11 @@
   function openMenu() {
     var m = document.getElementById('mobileMenu'), btn = document.querySelector('.menu_btn');
     m.classList.add('open'); document.body.classList.add('menu-open'); btn.setAttribute('aria-expanded', 'true');
-    if (!document.querySelector('.custom-backdrop[data-backdrop-for="menu"]')) {
-      var b = U.el('<div class="custom-backdrop" data-backdrop-for="menu"></div>');
-      document.body.appendChild(b);
-      window.requestAnimationFrame(function () { b.classList.add('show'); });
-    }
+    // drop any backdrop still fading out from a previous close, then always start a fresh one
+    [].forEach.call(document.querySelectorAll('.custom-backdrop[data-backdrop-for="menu"]'), function (x) { x.remove(); });
+    var b = U.el('<div class="custom-backdrop" data-backdrop-for="menu" aria-hidden="true"></div>');
+    document.body.appendChild(b);
+    window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { b.classList.add('show'); }); });
     window.setTimeout(function () { m.querySelector('.btn_close').focus(); }, 60);
   }
   function closeMenu() {
@@ -138,8 +138,16 @@
       if (e.key === 'Escape') {
         var open = document.querySelector('.main_nav .has_dd.open');
         if (open) { closeDropdowns(); open.querySelector('button').focus(); }
+        // dismiss a hover-opened mega menu too (WCAG 1.4.13); re-armed when the pointer leaves
+        var hovered = document.querySelector('.main_nav .has_dd:hover');
+        if (hovered) hovered.classList.add('is_dismissed');
         closeMenu(); closeProfile();
       }
+    });
+    // Mega menus: close when keyboard focus leaves the item; re-arm hover after an Escape dismissal
+    document.querySelectorAll('.main_nav .has_dd').forEach(function (li) {
+      li.addEventListener('focusout', function (e) { if (li.classList.contains('open') && !li.contains(e.relatedTarget)) closeDropdowns(); });
+      li.addEventListener('mouseleave', function () { li.classList.remove('is_dismissed'); });
     });
     // Focus trap inside the mobile drawer
     document.getElementById('mobileMenu').addEventListener('keydown', function (e) {

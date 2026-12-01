@@ -52,7 +52,10 @@ $(function () {
     }
     if (!b) return null;
     var c = d.byId.cruises[b.cruiseId];
-    if (c.departureDates.indexOf(b.sailingDate) < 0) b.sailingDate = c.departureDates[0];
+    // only upcoming sailings are bookable (stale store, old ?date= links)
+    var upcoming = c.departureDates.filter(function (x) { return x >= TC.fmt.today(); }).sort();
+    if (!upcoming.length) return null;
+    if (upcoming.indexOf(b.sailingDate) < 0) b.sailingDate = upcoming[0];
     var g = b.guests || {};
     var adults = Math.min(4, Math.max(1, parseInt(g.adults, 10) || 2));
     var children = Math.min(3, Math.max(0, parseInt(g.children, 10) || 0));
@@ -266,10 +269,14 @@ $(function () {
             '<button class="cp_dob_open" type="button" data-dob-open aria-label="Choose date of birth" aria-haspopup="dialog" aria-expanded="false" aria-controls="' + pre + 'dobCalendar">' + TC.icon('calendar') + '</button>' +
             '<div class="cp_dob_backdrop" data-dob-backdrop hidden></div>' +
             '<div class="cp_dob_calendar" id="' + pre + 'dobCalendar" role="dialog" aria-modal="true" aria-labelledby="' + pre + 'dobCalendarTitle" hidden>' +
-            '<div class="cp_dob_calendar_head"><button class="icon_btn cp_dob_year_btn" type="button" data-dob-prev-year aria-label="Previous year">&laquo;</button>' +
+            '<div class="cp_dob_calendar_head">' +
             '<button class="icon_btn" type="button" data-dob-prev aria-label="Previous month">' + TC.icon('chevron-left') + '</button>' +
-            '<h3 id="' + pre + 'dobCalendarTitle" aria-live="polite"></h3><button class="icon_btn" type="button" data-dob-next aria-label="Next month">' + TC.icon('chevron-right') + '</button>' +
-            '<button class="icon_btn cp_dob_year_btn" type="button" data-dob-next-year aria-label="Next year">&raquo;</button></div>' +
+            '<h3 class="visually-hidden" id="' + pre + 'dobCalendarTitle" aria-live="polite"></h3>' +
+            '<div class="cp_dob_jump">' +
+            '<label class="visually-hidden" for="' + pre + 'dobMonthSel">Month</label><select class="form-select" id="' + pre + 'dobMonthSel" data-dob-month></select>' +
+            '<label class="visually-hidden" for="' + pre + 'dobYearSel">Year</label><select class="form-select" id="' + pre + 'dobYearSel" data-dob-year></select>' +
+            '</div>' +
+            '<button class="icon_btn" type="button" data-dob-next aria-label="Next month">' + TC.icon('chevron-right') + '</button></div>' +
             '<div class="cp_dob_calendar_week" role="row">' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (x) { return '<span role="columnheader">' + x + '</span>'; }).join('') + '</div>' +
             '<div class="cp_dob_calendar_days" role="grid" aria-labelledby="' + pre + 'dobCalendarTitle"></div>' +
             '<p class="cp_dob_calendar_note">Choose the guest\'s date of birth.</p></div></div>',
@@ -277,7 +284,7 @@ $(function () {
           field(pre + 'gender', 'Gender', selectSlot(pre + 'gender'), 'col-6 col-md-4', '', true) +
           field(pre + 'nat', 'Nationality', selectSlot(pre + 'nat'), 'col-6 col-md-4', '', true);
         if (!domestic) {
-          html += field(pre + 'pass', 'Passport number' + REQ, '<input class="form-control text-uppercase" type="text" id="' + pre + 'pass" required data-rule="passport"' + dv + ' maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="' + pre + 'pass-hint">', 'col-12 col-md-6',
+          html += field(pre + 'pass', 'Passport number' + REQ, '<input class="form-control text-uppercase" type="text" id="' + pre + 'pass" value="' + TC.esc(v.passport || '') + '" required data-rule="passport"' + dv + ' maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="' + pre + 'pass-hint">', 'col-12 col-md-6',
             v.passportMasked ? 'Previously entered ' + TC.esc(v.passportMasked) + ' – please re-enter for your security.' : 'Must be valid for 6 months after your return. Stored masked.');
         }
         html += field(pre + 'meal', 'Meal preference', selectSlot(pre + 'meal'), domestic ? 'col-12 col-md-6' : 'col-12 col-md-6', '', true) +
@@ -287,7 +294,7 @@ $(function () {
 
       guestKeys().forEach(function (g) {
         var pre = 'g-' + g.key + '-', value = cache[g.key] || {};
-        mountSelect(pre + 'title', 'Title', TITLES[g.type], value.title, 'Select title', true, false);
+        mountSelect(pre + 'title', 'Title', TITLES[g.type], value.title, 'Select', true, false);
         mountSelect(pre + 'gender', 'Gender', GENDERS, value.gender, 'Select gender', true, false);
         mountSelect(pre + 'nat', 'Nationality', NATIONALITIES, value.nationality || 'Indian', 'Select nationality', true, true);
         mountSelect(pre + 'meal', 'Meal preference', MEALS, value.meal || 'Veg', 'Select meal preference', true, false);
@@ -336,8 +343,16 @@ $(function () {
       title.textContent = monthName + ' ' + dobMonth.getFullYear();
       activeDobCalendar.querySelector('[data-dob-prev]').disabled = currentMonth <= minMonth;
       activeDobCalendar.querySelector('[data-dob-next]').disabled = currentMonth >= maxMonth;
-      activeDobCalendar.querySelector('[data-dob-prev-year]').disabled = currentMonth - 12 < minMonth;
-      activeDobCalendar.querySelector('[data-dob-next-year]').disabled = currentMonth + 12 > maxMonth;
+      // Month / year jump selects (native pickers on phones: reach any year in one gesture)
+      var y = dobMonth.getFullYear(), yearOpts = '', monthOpts = '';
+      for (var yy = bounds.max.getFullYear(); yy >= bounds.min.getFullYear(); yy--) yearOpts += '<option value="' + yy + '"' + (yy === y ? ' selected' : '') + '>' + yy + '</option>';
+      for (var mm = 0; mm < 12; mm++) {
+        var idx = y * 12 + mm;
+        monthOpts += '<option value="' + mm + '"' + (mm === dobMonth.getMonth() ? ' selected' : '') + (idx < minMonth || idx > maxMonth ? ' disabled' : '') + '>' +
+          new Date(2000, mm, 1).toLocaleString('en-IN', { month: 'short' }) + '</option>';
+      }
+      activeDobCalendar.querySelector('[data-dob-year]').innerHTML = yearOpts;
+      activeDobCalendar.querySelector('[data-dob-month]').innerHTML = monthOpts;
 
       var days = activeDobCalendar.querySelector('.cp_dob_calendar_days');
       var firstDay = new Date(dobMonth.getFullYear(), dobMonth.getMonth(), 1).getDay();
@@ -360,6 +375,7 @@ $(function () {
       var input = activeDobInput;
       var field = input.closest('.float_field');
       activeDobCalendar.hidden = true;
+      document.body.classList.remove('sheet-open');
       field.querySelector('[data-dob-backdrop]').hidden = true;
       field.classList.remove('is_calendar_open');
       input.setAttribute('aria-expanded', 'false');
@@ -382,6 +398,7 @@ $(function () {
       if (monthIndex(dobMonth) < monthIndex(bounds.min)) dobMonth = new Date(bounds.min.getFullYear(), bounds.min.getMonth(), 1);
       if (monthIndex(dobMonth) > monthIndex(bounds.max)) dobMonth = new Date(bounds.max.getFullYear(), bounds.max.getMonth(), 1);
       activeDobCalendar.hidden = false;
+      document.body.classList.add('sheet-open'); // lock page scroll behind the modal calendar
       field.querySelector('[data-dob-backdrop]').hidden = false;
       field.classList.add('is_calendar_open');
       input.setAttribute('aria-expanded', 'true');
@@ -405,17 +422,26 @@ $(function () {
       }
     });
     $('#guestPanels').on('click', '[data-dob-backdrop]', function () { closeDobCalendar(false); });
-    $('#guestPanels').on('click', '[data-dob-prev], [data-dob-next], [data-dob-prev-year], [data-dob-next-year]', function () {
-      if (!dobMonth) return;
-      var amount = this.hasAttribute('data-dob-prev-year') ? -12 : this.hasAttribute('data-dob-next-year') ? 12 : this.hasAttribute('data-dob-prev') ? -1 : 1;
+    function clampDobMonth(next) {
       var bounds = dobBounds(activeDobInput);
-      var next = shiftMonth(dobMonth, amount);
-      next = monthIndex(next) < monthIndex(bounds.min) ? new Date(bounds.min.getFullYear(), bounds.min.getMonth(), 1) : next;
-      next = monthIndex(next) > monthIndex(bounds.max) ? new Date(bounds.max.getFullYear(), bounds.max.getMonth(), 1) : next;
-      dobMonth = next;
+      if (monthIndex(next) < monthIndex(bounds.min)) return new Date(bounds.min.getFullYear(), bounds.min.getMonth(), 1);
+      if (monthIndex(next) > monthIndex(bounds.max)) return new Date(bounds.max.getFullYear(), bounds.max.getMonth(), 1);
+      return next;
+    }
+    $('#guestPanels').on('click', '[data-dob-prev], [data-dob-next]', function () {
+      if (!dobMonth) return;
+      dobMonth = clampDobMonth(shiftMonth(dobMonth, this.hasAttribute('data-dob-prev') ? -1 : 1));
       drawDobCalendar();
       var first = activeDobCalendar.querySelector('.cp_dob_day:not(:disabled)');
       if (first) first.focus();
+    });
+    $('#guestPanels').on('change', '[data-dob-month], [data-dob-year]', function () {
+      if (!dobMonth || !activeDobCalendar) return;
+      var year = +activeDobCalendar.querySelector('[data-dob-year]').value;
+      var month = +activeDobCalendar.querySelector('[data-dob-month]').value;
+      dobMonth = clampDobMonth(new Date(year, month, 1));
+      drawDobCalendar();
+      this.focus(); // keep focus on the select that was changed (it was re-rendered in place)
     });
     $('#guestPanels').on('click', '[data-dob-select]', function () {
       if (this.disabled || !activeDobInput) return;
@@ -646,8 +672,11 @@ $(function () {
         contact: { name: lead.firstName + ' ' + lead.lastName, email: $.trim($('#contactEmail').val()), phone: $.trim($phone.val()), countryCode: $code.val() },
         marketingConsent: $('#consentMarketing').prop('checked'),
         specialRequests: $.trim($req.val()).slice(0, 300),
-        holdExpires: Date.now() + TC.config.holdMinutes * 60000
+        // keep a coupon applied earlier (payment re-validates it) and never silently extend a running hold
+        coupon: b.coupon && b.coupon.code ? { code: b.coupon.code } : undefined,
+        holdExpires: b.holdExpires && b.holdExpires > Date.now() ? b.holdExpires : Date.now() + TC.config.holdMinutes * 60000
       });
+      if (!booking.coupon) delete booking.coupon;
       TC.booking.set(booking);
       // Clear raw passport values from the DOM before leaving.
       $('#guestPanels input[id$="-pass"]').val('');

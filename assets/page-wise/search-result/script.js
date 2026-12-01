@@ -27,9 +27,6 @@ $(function () {
   if (!$grid.children().length) $grid.html(TC.skeletonCards(6, 'col-12 col-sm-6 col-xl-4'));
   var visibleCount = INITIAL_COUNT;
   var loadingMore = false;
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-retry]')) window.location.reload();
-  });
 
   function isDesktop() { return window.matchMedia('(min-width: 992px)').matches; }
 
@@ -436,26 +433,34 @@ $(function () {
     var drawer = { $el: null, $trigger: null };
     function focusables($el) { return $el.find('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex="0"]').filter(':visible'); }
     function openDrawer($el, $trigger) {
-      if (drawer.$el) closeDrawer(true);
+      if (drawer.$el) closeDrawer({ silent: true });
       drawer = { $el: $el, $trigger: $trigger };
+      // Backdrop first in the DOM, drawer above it via z-index tokens (backdrop 1045 < drawer 1050).
+      var $b = $('.custom-backdrop[data-backdrop-for="drawer"]');
+      if (!$b.length) $b = $('<div class="custom-backdrop" data-backdrop-for="drawer" aria-hidden="true"></div>').appendTo('body');
       $el.attr({ role: 'dialog', 'aria-modal': 'true' }).addClass('open');
       $trigger.attr('aria-expanded', 'true');
       $('body').addClass('drawer-open');
-      var $b = $('<div class="custom-backdrop" data-backdrop-for="drawer"></div>').appendTo('body');
-      setTimeout(function () { $b.addClass('show'); }, 10);
-      setTimeout(function () { var $f = focusables($el); ($f.length ? $f.first() : $el).trigger('focus'); }, 60);
+      // double rAF: guarantees the start state is painted so the fade/slide transition always runs
+      requestAnimationFrame(function () { requestAnimationFrame(function () { $b.addClass('show'); }); });
+      setTimeout(function () {
+        var $f = focusables($el), target = ($f.length ? $f : $el)[0];
+        try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+      }, 60);
     }
-    function closeDrawer(silent) {
+    /* opts.silent: don't return focus to the trigger. opts.keepStaged: don't reset the form (used by Apply). */
+    function closeDrawer(opts) {
+      opts = opts || {};
       if (!drawer.$el) return;
       var $el = drawer.$el, $t = drawer.$trigger;
       $el.removeClass('open').removeAttr('role aria-modal');
       $t.attr('aria-expanded', 'false');
       $('body').removeClass('drawer-open');
       var $b = $('.custom-backdrop[data-backdrop-for="drawer"]').removeClass('show');
-      setTimeout(function () { $b.remove(); }, 160);
-      if ($el.is('#filterSidebar')) syncForm(state); // discard staged changes
+      setTimeout(function () { if (!drawer.$el) $b.remove(); }, 320);
+      if ($el.is('#filterSidebar') && !opts.keepStaged) syncForm(state); // discard staged changes
       drawer = { $el: null, $trigger: null };
-      if (!silent) $t.trigger('focus');
+      if (!opts.silent) $t.trigger('focus');
     }
     $(document).on('keydown', function (e) {
       if (!drawer.$el) return;
@@ -488,8 +493,8 @@ $(function () {
       syncForm(state); openDrawer($('#filterSidebar'), $(this));
     });
     $('#toggleFilters').on('click', function () { toggleDesktopFilters($(this)); });
-    $('#fsClose').on('click', function () { closeDrawer(); });
     $('#fsClose').on('click', function () {
+      if (drawer.$el) { closeDrawer(); return; }
       if (isDesktop()) {
         $('.sr_layout').removeClass('filters_open');
         $('#toggleFilters').attr('aria-expanded', 'false').trigger('focus');
@@ -497,21 +502,19 @@ $(function () {
     });
     $('#openSort').on('click', function () { openDrawer($('#sortSheet'), $(this)); });
     $('#sortClose').on('click', function () { closeDrawer(); });
-    $('#fsApply').on('click', function () { var s = readForm(); closeFiltersAfterApply(); commit(s, { scroll: true, focus: true }); });
-    function closeFiltersAfterApply() {
-      $('#filterSidebar').removeClass('open').removeAttr('role aria-modal');
-      $('#openFilters').attr('aria-expanded', 'false');
-      $('body').removeClass('drawer-open');
-      var $b = $('.custom-backdrop[data-backdrop-for="drawer"]').removeClass('show');
-      setTimeout(function () { $b.remove(); }, 160);
-      drawer = { $el: null, $trigger: null };
-    }
+    $('#fsApply').on('click', function () {
+      var s = readForm();
+      closeDrawer({ silent: true, keepStaged: true });
+      commit(s, { scroll: true, focus: true });
+    });
     $('#fsReset').on('click', function () {
       syncForm(clearedState(state));
       updateCounts(readForm());
       TC.toast('Filters reset – tap “Show cruises” to apply.');
     });
-    $(window).on('resize', function () { if (isDesktop() && drawer.$el) closeDrawer(true); });
+    var mqDesktop = window.matchMedia('(min-width: 992px)');
+    var onBreakpoint = function () { if (mqDesktop.matches && drawer.$el) closeDrawer({ silent: true }); };
+    if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onBreakpoint); else mqDesktop.addListener(onBreakpoint);
 
     /* ========== Events ========== */
     $('#filterForm').on('click', '.fs_gtitle button', function () {

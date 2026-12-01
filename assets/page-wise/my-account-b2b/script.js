@@ -287,16 +287,24 @@ $(function () {
   }
   function fillCruise() {
     var c = D.byId.cruises[$('#qCruise').val()];
-    $('#qDate').html(c.departureDates.map(function (x) { return '<option value="' + x + '">' + TC.fmt.date(x) + '</option>'; }).join(''));
-    $('#qCabin').html(c.cabins.map(function (x) { return '<option value="' + x.type + '"' + (x.available === false ? ' disabled' : '') + '>' + TC.esc(x.name) + ' – ' + TC.fmt.price(x.pricePerPerson) + ' pp</option>'; }).join(''));
+    var today = TC.fmt.today();
+    $('#qDate').html(c.departureDates.filter(function (x) { return x >= today; }).sort().map(function (x) { return '<option value="' + x + '">' + TC.fmt.date(x) + '</option>'; }).join(''));
+    $('#qCabin').html(c.cabins.map(function (x) { return '<option value="' + x.type + '"' + (x.available < 1 ? ' disabled' : '') + '>' + TC.esc(x.name) + ' – ' + (x.available < 1 ? 'sold out' : TC.fmt.price(x.pricePerPerson) + ' pp · sleeps ' + x.maxOccupancy) + '</option>'; }).join(''));
+    // never preselect a sold-out cabin
+    var firstOpen = c.cabins.filter(function (x) { return x.available > 0; })[0];
+    if (firstOpen) $('#qCabin').val(firstOpen.type);
     $('#quoteDetails').attr('href', TC.url('cruise-details', { id: c.id }));
     updateQuote();
   }
   function updateQuote() {
     var c = D.byId.cruises[$('#qCruise').val()]; if (!c) return;
     var a = +$('#qAdults').val(), ch = +$('#qChildren').val();
-    if (a + ch > 4) {
-      $('#qError').text('A cabin can hold a maximum of 4 guests.').addClass('show');
+    var cab = c.cabins.filter(function (x) { return x.type === $('#qCabin').val(); })[0];
+    var err = !cab || cab.available < 1 ? 'This cabin is sold out – choose another cabin.'
+      : a + ch > cab.maxOccupancy ? cab.name + ' sleeps a maximum of ' + cab.maxOccupancy + ' guests.'
+      : !$('#qDate').val() ? 'No upcoming sailings for this cruise.' : '';
+    if (err) {
+      $('#qError').text(err).addClass('show');
       $('#quoteOut').html('<p class="text_muted">Adjust guests to see the quote.</p>'); $('#copyQuote').prop('disabled', true); return;
     }
     $('#qError').removeClass('show').text('');

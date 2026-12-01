@@ -95,7 +95,10 @@
 /* ========== Guest panels ========== */
 .id_note { display: flex; gap: 10px; align-items: flex-start; background: var(--color-secondary-100); color: var(--color-secondary-600); border-radius: var(--radius-md); padding: 12px 14px; font-size: var(--fs-sm); margin-bottom: 16px; }
 .guest_panels { display: grid; gap: 12px; }
-.guest_panel { border: 1px solid var(--Gray-Mode-200); border-radius: var(--radius-md); overflow: hidden; }
+/* overflow stays visible so Title / Nationality popovers (≥576px) are not clipped; the toggle rounds its own corners */
+.guest_panel { border: 1px solid var(--Gray-Mode-200); border-radius: var(--radius-md); }
+.guest_panel .gp_toggle { border-radius: calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0; }
+.guest_panel:not(.open) .gp_toggle { border-radius: calc(var(--radius-md) - 1px); }
 .gp_head { margin: 0; font-size: inherit; }
 .gp_toggle {
   width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; background: var(--Gray-Mode-25);
@@ -228,6 +231,7 @@
   left: 50%;
   width: min(400px, calc(100vw - 32px));
   max-height: min(90vh, 620px);
+  max-height: min(90dvh, 620px);
   overflow: auto;
   padding: 18px;
   border: 1px solid var(--Gray-Mode-100);
@@ -240,29 +244,29 @@
 .cp_dob_calendar[hidden], .cp_dob_backdrop[hidden] { display: none !important; }
 .cp_dob_calendar_head {
   display: grid;
-  grid-template-columns: 36px 36px minmax(0, 1fr) 36px 36px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 .cp_dob_calendar_head .icon_btn {
   display: inline-flex;
-  width: 36px;
-  min-width: 36px;
-  height: 36px;
-  min-height: 36px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   padding: 4px;
 }
 .cp_dob_calendar_head .icon_btn:disabled { opacity: .35; cursor: not-allowed; }
-.cp_dob_calendar_head .cp_dob_year_btn { font-size: 19px; font-weight: 600; }
-.cp_dob_calendar_head h3 {
-  margin: 0;
-  color: var(--color-primary);
-  font: 600 var(--fs-md)/1.3 var(--font-primary);
-  text-align: center;
+/* Month + year jump selects. 16px text: prevents iOS Safari auto-zoom on focus. */
+.cp_dob_jump { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px; }
+.cp_dob_jump .form-select {
+  min-height: 44px; padding: 8px 32px 8px 12px; font-size: 16px; font-weight: 600; color: var(--color-primary);
+  border-color: var(--Gray-Mode-200); border-radius: var(--radius-md); background-position: right 10px center; cursor: pointer;
 }
+.cp_dob_jump .form-select:focus { border-color: var(--color-secondary); box-shadow: var(--focus-ring); }
 .cp_dob_calendar_week, .cp_dob_calendar_days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -271,7 +275,7 @@
 }
 .cp_dob_calendar_week { margin-bottom: 6px; color: var(--Gray-Mode-600); font-size: var(--fs-xs); font-weight: 600; }
 .cp_dob_calendar_week > span { padding: 5px 0; }
-.cp_dob_day_empty, .cp_dob_day { min-height: 40px; }
+.cp_dob_day_empty, .cp_dob_day { min-height: 44px; }
 .cp_dob_day {
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -295,6 +299,7 @@
     left: 0;
     width: 100%;
     max-height: min(82vh, 620px);
+    max-height: min(82dvh, 620px);
     padding: 20px 16px max(20px, env(safe-area-inset-bottom));
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     transform: none;
@@ -355,7 +360,7 @@
 .cp_mobile_bar .mb_total { display: flex; flex-direction: column; line-height: 1.2; }
 .cp_mobile_bar .mb_total strong { font-size: var(--fs-lg); color: var(--color-primary); }
 .cp_mobile_bar .btn { min-width: 140px; }
-body.has_sticky_bar .footer .f_bottom { padding-bottom: 96px; }
+body.has_sticky_bar .footer .f_bottom { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 @media (min-width: 992px) { body.has_sticky_bar .footer .f_bottom { padding-bottom: 18px; } }
 @media (max-width: 767.98px) {
   .checkout_steps li.current { flex: 2.6; }
