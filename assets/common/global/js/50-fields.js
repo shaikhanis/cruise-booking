@@ -26,10 +26,21 @@
     trigger.addEventListener('keydown', function (e) { if (e.key === 'Escape' && self.isOpen) self.close(true); });
     panel.addEventListener('click', function (e) { if (e.target.closest('[data-pop-close]')) self.close(true); });
   }
+  /* Put a sheet panel back in its original place (sync). Safe to call twice. */
+  Popover.prototype.restore = function () {
+    if (this.closeTimer) { window.clearTimeout(this.closeTimer); this.closeTimer = 0; }
+    if (this.pendingBackdrop) { this.pendingBackdrop.remove(); this.pendingBackdrop = null; }
+    if (this.marker.parentNode) { this.marker.parentNode.insertBefore(this.p, this.marker); this.marker.remove(); }
+    this.p.classList.remove('as_sheet');
+    if (this.addedRole) { this.p.removeAttribute('role'); this.addedRole = false; } // only undo what sheet mode added
+    this.p.removeAttribute('aria-modal');
+  };
   Popover.prototype.open = function () {
     if (current && current !== this) current.close(false);
+    this.restore(); // re-opened while the previous close animation was still running
     current = this;
     var p = this.p, sheet = U.below('sm');
+    p.classList.remove('is_closed'); // back into layout (closed popovers are display:none so they never widen the page)
     this.sheet = sheet;
     p.classList.toggle('as_sheet', sheet);
     if (sheet) {
@@ -40,6 +51,9 @@
       this.backdrop.addEventListener('click', function () { self.close(true); });
       document.body.appendChild(this.backdrop);
       document.body.classList.add('sheet-open');
+      // modal bottom sheet: announce as dialog (listbox/grid content keeps its own roles inside)
+      if (!p.getAttribute('role')) { p.setAttribute('role', 'dialog'); this.addedRole = true; }
+      if (p.getAttribute('role') === 'dialog') p.setAttribute('aria-modal', 'true');
     } else {
       p.classList.remove('align_right');
       var r = this.t.getBoundingClientRect();
@@ -68,13 +82,15 @@
     if (this.sheet) {
       if (bd) bd.classList.remove('show');
       document.body.classList.remove('sheet-open');
-      window.setTimeout(function () {
-        if (bd) bd.remove();
-        if (self.marker.parentNode) { self.marker.parentNode.insertBefore(p, self.marker); self.marker.remove(); }
-        p.classList.remove('as_sheet');
-      }, 320);
+      this.pendingBackdrop = bd;
       this.backdrop = null;
     }
+    // after the exit transition: put a sheet back home and take the panel out of layout
+    this.closeTimer = window.setTimeout(function () {
+      self.closeTimer = 0;
+      self.restore();
+      if (!self.isOpen) p.classList.add('is_closed');
+    }, 320);
     if (this.o.onClose) this.o.onClose();
     if (returnFocus) this.t.focus({ preventScroll: true });
   };
@@ -87,8 +103,28 @@
     if (!current || current.sheet) return;
     if (!current.t.contains(e.target) && !current.p.contains(e.target)) current.close(false);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) current.close(true); });
-  window.addEventListener('resize', U.debounce(function () { if (current && !current.sheet) current.close(false); }, 200));
+  document.addEventListener('keydown', function (e) {
+    if (!current) return;
+    if (e.key === 'Escape') { current.close(true); return; }
+    // Focus trap for the modal bottom sheet (Tab / Shift+Tab wrap inside the panel)
+    if (e.key !== 'Tab' || !current.sheet) return;
+    var f = Array.prototype.filter.call(current.p.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+      function (el) { return el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (!current.p.contains(a)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  });
+  // Only a WIDTH change repositions popovers: mobile URL-bar show/hide and the on-screen keyboard change height only.
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', U.debounce(function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    if (current && !current.sheet) current.close(false);
+  }, 200));
+  /** Close whatever popover is open (used before a widget is re-rendered). */
+  TC.closePopovers = function () { if (current) current.close(false); };
   TC.Popover = Popover;
 
   /* ---------- shared field shell ---------- */
@@ -102,7 +138,7 @@
         '<span class="tc_field_label" id="' + id + '-lbl">' + TC.esc(o.label) + (o.required ? '<span class="visually-hidden"> (required)</span>' : '') + '</span>' +
         '<span class="tc_field_value is_placeholder" id="' + id + '-val">' + TC.esc(o.placeholder || 'Select') + '</span></button>' +
         '<input type="hidden" id="' + id + '-input" name="' + o.name + '"' + (o.required ? ' required' : '') + ' data-label="' + TC.esc(o.label) + '">' +
-        '<div class="tc_popover ' + (o.popCls || '') + '" id="' + id + '-pop"' + (popupRole === 'dialog' ? ' role="dialog" aria-label="' + TC.esc(o.sheetTitle || o.label) + '"' : '') + '>' +
+        '<div class="tc_popover is_closed ' + (o.popCls || '') + '" id="' + id + '-pop"' + (popupRole === 'dialog' ? ' role="dialog" aria-label="' + TC.esc(o.sheetTitle || o.label) + '"' : '') + '>' +
         '<div class="tc_sheet_head"><h2>' + TC.esc(o.sheetTitle || o.label) + '</h2><button type="button" class="icon_btn" data-pop-close aria-label="Close">' + TC.icon('x') + '</button></div>' +
         '<div class="tc_pop_body"></div></div></div>'
     };
@@ -166,6 +202,8 @@
     [].forEach.call(this.list.querySelectorAll('[role=option]'), function (li) { li.classList.add('tc_option'); });
     this.noRes.hidden = count > 0;
     this.active = -1;
+    this.renderedQ = q;
+    (this.search || this.list).removeAttribute('aria-activedescendant'); // never point at a removed option
     if (q && count) this.activate(0);
   };
   Select.prototype.activate = function (i, scroll) {
@@ -207,6 +245,8 @@
       else if (e.key === 'End' && e.target === self.list) { e.preventDefault(); self.activate(n - 1); }
       else if (e.key === 'Enter' || (e.key === ' ' && e.target === self.list)) {
         e.preventDefault();
+        // flush a pending (debounced) search so Enter picks from the list the user actually sees
+        if (self.search && self.search.value.trim().toLowerCase() !== (self.renderedQ || '')) self.render(self.search.value);
         var li = self.visible()[self.active]; if (li) { self.set(li.getAttribute('data-value')); self.pop.close(true); }
       } else if (e.key === 'Tab') self.pop.close(false);
       else if (e.target === self.list && e.key.length === 1) { // type-ahead
@@ -295,7 +335,12 @@
       if (ny < this.minYear || ny > this.maxYear) return;
       this.viewYear = ny; this.render((idx + 12) % 12); tiles = this.tiles(); idx = (idx + 12) % 12;
     }
-    if (tiles[idx].disabled) return;
+    if (tiles[idx].disabled) {
+      // target month unavailable: fall back to the roving tab stop render() chose (focus must never drop to <body>)
+      var stop = this.grid.querySelector('[tabindex="0"]:not(:disabled)') || tiles.filter(function (t) { return !t.disabled; })[0];
+      if (stop && !this.grid.contains(document.activeElement)) stop.focus();
+      return;
+    }
     tiles.forEach(function (t) { t.tabIndex = -1; });
     tiles[idx].tabIndex = 0; tiles[idx].focus();
   };
@@ -342,7 +387,10 @@
    */
   function Travellers(container, o) {
     this.o = U.extend({ name: 'travellers', label: 'Travellers', icon: 'users', max: TC.config.maxTravellers, sheetTitle: 'Who is travelling?', popCls: 'tc_trav_pop' }, o);
-    this.v = { adults: U.clamp(+this.o.adults || 2, 1, 9), children: Math.max(0, +this.o.children || 0), infants: Math.max(0, +this.o.infants || 0) };
+    // sanitise URL-fed values: whole numbers, adults 1..max, children ≤ max − adults, infants ≤ adults
+    var max = +this.o.max || 9, int = function (x, dflt) { x = parseInt(x, 10); return isNaN(x) ? dflt : x; };
+    var ad = U.clamp(int(this.o.adults, 2), 1, max);
+    this.v = { adults: ad, children: U.clamp(int(this.o.children, 0), 0, max - ad), infants: U.clamp(int(this.o.infants, 0), 0, ad) };
     var s = shell(this.o, 'dialog');
     this.id = s.id;
     this.root = mount(container, s.html);

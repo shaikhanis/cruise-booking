@@ -269,10 +269,10 @@
 .bk_date_open:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .bk_calendar_backdrop { display: none; }
 .bk_calendar[hidden] { display: none; }
-.bk_calendar { position: absolute; z-index: 1102; top: calc(100% + 8px); left: 0; width: min(360px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--Gray-Mode-100); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-xl); animation: fadeUp .22s var(--ease-out) both; }
+.bk_calendar { position: absolute; z-index: 1102; top: calc(100% + 8px); left: 0; width: max(100%, 312px); max-width: calc(100vw - 32px); padding: 16px; border: 1px solid var(--Gray-Mode-100); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-xl); animation: fadeUp .22s var(--ease-out) both; }
 .bk_calendar_head { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; margin-bottom: 12px; }
 .bk_calendar_head h3 { margin: 0; color: var(--color-primary); font-size: var(--fs-base); text-align: center; }
-.bk_calendar_head .icon_btn { width: 40px; height: 40px; }
+.bk_calendar_head .icon_btn { width: 44px; height: 44px; }
 .bk_calendar_head button:disabled { opacity: .4; cursor: not-allowed; }
 .bk_calendar_week, .bk_calendar_row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; }
 .bk_calendar_week { margin-bottom: 4px; color: var(--Gray-Mode-600); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
@@ -299,10 +299,15 @@
 @media (min-width: 992px) {
   .booking_wrap { padding-bottom: 36px; }
   .booking_card { position: sticky; top: calc(var(--header-h) + var(--secnav-h) + 16px); max-height: calc(100vh - var(--header-h) - var(--secnav-h) - 32px); overflow-y: auto; scrollbar-width: thin; }
+  /* while the date popover is open, let it overflow the card instead of being clipped by the card's scroller */
+  .booking_card.is_cal_open { overflow: visible; max-height: none; }
 }
 @media (max-width: 575.98px) {
   .bk_calendar_backdrop:not([hidden]) { position: fixed; inset: 0; z-index: 1100; display: block; background: rgba(8, 24, 46, .48); }
-  .bk_calendar { position: fixed; top: auto; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; width: auto; max-width: 420px; max-height: min(78vh, 560px); margin: 0 auto; overflow-y: auto; border-radius: var(--radius-xl); }
+  .bk_calendar { position: fixed; top: auto; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; width: auto; max-width: 420px; max-height: min(78vh, 560px); max-height: min(78dvh, 560px); margin: 0 auto; overflow-y: auto; border-radius: var(--radius-xl); }
+  /* phones: full 44px day targets (7 × 44 fits 312px+) */
+  .bk_calendar_day, .bk_calendar_row > span { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1; }
+  .bk_calendar_week span { width: 100%; max-width: 44px; }
 }
 
 /* ========== Mobile sticky bar ========== */

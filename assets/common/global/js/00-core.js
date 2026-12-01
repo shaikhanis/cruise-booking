@@ -124,10 +124,10 @@
     price: function (n) { return inr.format(Math.round(n || 0)); },
     /** @param {number} n @returns {string} 1,23,456 */
     number: function (n) { return num.format(Math.round(n || 0)); },
-    /** @param {string} iso YYYY-MM-DD @returns {string} 05 Jan 2027 */
-    date: function (iso) { if (!iso) return ''; var p = iso.split('-'); return p[2] + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0]; },
+    /** Strict: anything that isn't YYYY-MM-DD returns '' – so the output is always HTML-safe. @param {string} iso @returns {string} 05 Jan 2027 */
+    date: function (iso) { if (!/^\d{4}-\d{2}-\d{2}/.test(iso || '')) return ''; var p = String(iso).slice(0, 10).split('-'); return p[2] + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0]; },
     /** @param {string} ym YYYY-MM @returns {string} Jan 2027 */
-    month: function (ym) { if (!ym) return ''; var p = ym.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; },
+    month: function (ym) { if (!/^\d{4}-\d{2}/.test(ym || '')) return ''; var p = String(ym).slice(0, 7).split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; },
     /** UTC maths so IST never shifts the date. @param {string} iso @param {number} n */
     addDays: function (iso, n) { var p = iso.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + (n || 0))).toISOString().slice(0, 10); },
     nights: function (n) { return n + (n === 1 ? ' Night' : ' Nights'); },

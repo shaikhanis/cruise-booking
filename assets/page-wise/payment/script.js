@@ -309,6 +309,14 @@ $(function () {
       return true;
     }
     var eligible = d.offers.filter(offerEligible);
+    // Re-validate a coupon carried over from an earlier visit (guests or add-ons may have changed since)
+    if (b.coupon && b.coupon.code) {
+      var carried = b.coupon.code, carriedOffer = d.offers.filter(function (o) { return o.code === carried; })[0];
+      var chk = TC.applyCoupon(carried, TC.pricing($.extend({}, b, { coupon: null }), d).cruiseFare, d);
+      if (chk.ok && (!carriedOffer || offerEligible(carriedOffer))) b.coupon = { code: chk.code, discount: chk.discount };
+      else { delete b.coupon; window.setTimeout(function () { TC.toast(carried + ' no longer applies to this booking and was removed.'); }, 400); }
+      save();
+    }
     function renderCoupon() {
       var has = b.coupon && b.coupon.code;
       $('#couponEntry').prop('hidden', !!has);
@@ -422,10 +430,18 @@ $(function () {
         status: 'Confirmed',
         total: p.total
       });
+      // DPDPA data minimisation: the confirmation page only needs masked contact details and no dates of birth
+      // or raw ID numbers, so nothing more than that is written to browser storage.
+      full.passengers = (full.passengers || []).map(function (x) {
+        return { type: x.type, title: x.title, firstName: x.firstName, lastName: x.lastName, meal: x.meal, nationality: x.nationality, passportMasked: x.passportMasked || '' };
+      });
+      if (full.contact) full.contact = { name: full.contact.name, email: TC.maskEmail(full.contact.email), phone: TC.maskPhone(full.contact.phone), countryCode: full.contact.countryCode };
       TC.lastBooking.set(full);
       TC.myBookings.add({
         bookingId: full.bookingId, cruiseId: full.cruiseId, sailingDate: full.sailingDate, cabinType: full.cabinType,
-        pax: p.pax, total: p.total, status: 'Confirmed', bookedOn: todayIso(), leadName: lead.firstName + ' ' + lead.lastName
+        pax: p.pax, guests: { adults: +(b.guests && b.guests.adults) || p.pax, children: +(b.guests && b.guests.children) || 0 },
+        total: p.total, status: 'Confirmed', bookedOn: todayIso(),
+        leadName: (lead.firstName ? lead.firstName.charAt(0) + '. ' : '') + (lead.lastName || '') // initial + surname only (persists in localStorage)
       });
       TC.booking.clear();
       clearCardFields();

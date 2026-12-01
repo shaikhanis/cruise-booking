@@ -49,5 +49,5 @@ $(function () {
     $('[data-tc="email"]').attr('href', 'mailto:' + TC.config.email).text(TC.config.email);
     $('[data-tc="phone"]').attr('href', TC.config.phoneHref).text(TC.config.phone);
   });
-  $('[data-print]').on('click', function () { window.print(); });
+  // [data-print] is handled globally (10-ui.js)
 });

@@ -115,15 +115,15 @@
     list-style: none; margin: 0; border-top: 3px solid var(--color-accent); z-index: var(--z-dropdown);
   }
   .header .mega_menu.cols_2 { display: grid; grid-template-columns: 1fr 1fr; min-width: 480px; gap: 2px 8px; }
-  .header .main_nav > li.open .mega_menu,
-  .header .main_nav > li:focus-within .mega_menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  /* Disclosure pattern: keyboard opens with the button (.open); no :focus-within, so Escape really closes it */
+  .header .main_nav > li.open .mega_menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .header .mega_menu a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--Gray-Mode-900); font-size: var(--fs-sm); min-height: 44px; }
   .header .mega_menu a:hover { background: var(--color-secondary-100); color: var(--color-secondary); }
   .header .mega_menu a img { width: 40px; height: 28px; object-fit: cover; border-radius: 4px; }
   .header .mega_menu .all_link { grid-column: 1 / -1; font-weight: var(--fw-semibold); color: var(--color-secondary); border-top: 1px solid var(--Gray-Mode-100); margin-top: 4px; }
 }
 @media (min-width: 992px) and (hover: hover) {
-  .header .main_nav > li:hover .mega_menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .header .main_nav > li:hover:not(.is_dismissed) .mega_menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 }
 
 /* ========== Profile dropdown ========== */
@@ -162,9 +162,10 @@
 .mobile_menu .mm_sub { display: none; background: var(--Gray-Mode-50); padding: 4px 0; }
 .mobile_menu .mm_sub.open { display: block; animation: fadeDown var(--dur-base) var(--ease-out); }
 .mobile_menu .mm_sub a { display: flex; align-items: center; min-height: 44px; padding: 0 32px; font-size: var(--fs-sm); color: var(--Gray-Mode-700); }
-.mobile_menu .mm_foot { padding: 16px 20px; border-top: 1px solid var(--Gray-Mode-100); display: grid; gap: 10px; }
-.custom-backdrop { position: fixed; inset: 0; background: var(--overlay); z-index: var(--z-backdrop); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
-.custom-backdrop.show { opacity: 1; }
+.mobile_menu .mm_foot { padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--Gray-Mode-100); display: grid; gap: 10px; }
+.custom-backdrop { position: fixed; inset: 0; background: var(--overlay); z-index: var(--z-backdrop); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease-out); }
+/* only a visible backdrop catches taps – a fading-out one must never swallow the next tap */
+.custom-backdrop.show { opacity: 1; pointer-events: auto; }
 
 /* ========== Newsletter ========== */
 .newsletter_section { background: linear-gradient(120deg, var(--color-secondary) 0%, var(--color-primary) 100%); color: var(--color-white); border-radius: var(--radius-xl); padding: 28px 20px; display: grid; gap: 16px; align-items: center; position: relative; overflow: hidden; }
@@ -196,7 +197,7 @@
 .footer .f_contact a { color: var(--color-white); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
 .footer .f_pay { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .footer .f_pay img { width: 52px; height: 32px; border-radius: 4px; }
-.footer .f_bottom { border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 32px; padding: 18px 0 90px; display: flex; flex-direction: column; gap: 10px; }
+.footer .f_bottom { border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 32px; padding: 18px 0 calc(90px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
 .footer .f_bottom ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 0; }
 @media (min-width: 768px) {
   .footer .f_col_toggle { pointer-events: none; border: 0; min-height: auto; margin-bottom: 10px; }

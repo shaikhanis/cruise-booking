@@ -97,10 +97,19 @@ img.is_loaded { opacity: 1; transition: opacity var(--dur-slow) var(--ease-out);
     opacity: 1; transform: none;
     transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
   }
-  /* Page entrance */
-  main { animation: pageIn var(--dur-slow) var(--ease-out) both; }
+  /* Page entrance.
+     IMPORTANT: opacity only + fill-mode "backwards". A transform animation, or any fill that persists after the
+     animation ends, turns <main> into a permanent stacking context / containing block. Every position:fixed
+     overlay inside <main> (SRP filter drawer, PDP date sheet, DOB calendar) would then render *under* the
+     body-level backdrop, header and sticky bars. Nothing may persist on <main> once this finishes. */
+  main { animation: pageIn var(--dur-base) var(--ease-out) backwards; }
 }
-@keyframes pageIn { from { opacity: .01; transform: translate3d(0, 10px, 0); } }
+@keyframes pageIn { from { opacity: 0; } }
+/* Cross-document page transitions (progressive enhancement – Chromium 126+).
+   Must be in the inlined critical CSS: if the opt-in only arrives with the async stylesheet, the incoming page
+   hasn't opted in when navigation commits and Chrome aborts the transition with an InvalidStateError. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-out); }
 /* @end-critical */
 
 /* Staggered children: 70ms steps (max 12) */
@@ -119,9 +128,6 @@ img.is_loaded { opacity: 1; transition: opacity var(--dur-slow) var(--ease-out);
 [data-reveal][data-delay="2"].is_revealed { transition-delay: 200ms; }
 [data-reveal][data-delay="3"].is_revealed { transition-delay: 300ms; }
 
-/* Cross-document page transitions (progressive enhancement – Chromium 126+) */
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-base); animation-timing-function: var(--ease-out); }
 
 .text_muted { color: var(--Gray-Mode-600); }
 .tabular { font-variant-numeric: tabular-nums; }

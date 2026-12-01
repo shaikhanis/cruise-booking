@@ -19,6 +19,8 @@
     opts = opts || {};
     el = typeof el === 'string' ? document.querySelector(el) : (el && el.jquery ? el[0] : el);
     if (!el) return null;
+    // re-render (e.g. SRP back/forward): close any open sheet first – it lives in <body>, outside el
+    if (TC.closePopovers) TC.closePopovers();
     var req = TC.util.extend({ destination: true, month: true }, opts.require || {});
     var q = function (k) { return TC.qs(k) || ''; };
     var v = TC.util.extend({ destination: q('destination'), port: q('port'), month: q('month'), duration: q('duration'), adults: q('adults') || 2, children: q('children') || 0, infants: q('infants') || 0 }, opts.values || {});
@@ -75,7 +77,10 @@
       window.location.href = TC.url('search-result', p);
     });
     // returning via back/forward cache: clear busy state
-    window.addEventListener('pageshow', function () { TC.setBusy(form.querySelector('.btn_search'), false); });
+    if (!el.dataset.tcPageshow) { // bind once per host element, not once per re-render
+      el.dataset.tcPageshow = '1';
+      window.addEventListener('pageshow', function () { var b = el.querySelector('.btn_search'); if (b) TC.setBusy(b, false); });
+    }
     return { root: root, form: form, fields: fields, values: values };
   };
 })(window.TC, window, document);

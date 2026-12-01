@@ -21,7 +21,7 @@ $(function () {
     'deck-12': [['Pool', '#2EC4D6'], ['Spa', '#F5B7B1'], ['Buffet restaurant', '#E8C97A'], ['Open deck', '#F8FAFC']]
   };
   var TYPE_LABEL = { embark: 'Embarkation', disembark: 'Disembarkation', port: 'Port of call', sea: 'Day at sea', scenic: 'Scenic cruising' };
-  var TODAY = new Date().toISOString().slice(0, 10);
+  var TODAY = TC.fmt.today(); // local date – toISOString() is UTC and lags IST by 5:30h
   /* UTC-safe date maths (global TC.fmt.addDays shifts a day back in timezones east of UTC) */
   function addDays(iso, n) { var p = iso.split('-'); var t = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return t.toISOString().slice(0, 10); }
 
@@ -43,7 +43,7 @@ $(function () {
     var ship = d.byId.ships[c.shipId], line = d.byId.lines[c.lineId], dest = d.byId.destinations[c.destinationId];
     var depPort = d.byId.ports[c.departurePortId];
     var dates = c.departureDates.filter(function (x) { return x >= TODAY; }).sort();
-    if (!dates.length) dates = c.departureDates.slice().sort();
+    if (!dates.length) { renderNotFound(); return; } // every sailing has departed – never offer a past date
 
     /* ---------- Booking state (URL → session store → defaults) ---------- */
     var stored = TC.booking.get();
@@ -52,8 +52,8 @@ $(function () {
     var bk = {
       date: TC.qs('date') || (same && stored.sailingDate) || dates[0],
       cabin: TC.qs('cabin') || (same && stored.cabinType) || (cheapest ? cheapest.type : ''),
-      adults: +(TC.qs('adults') || (same && stored.guests && stored.guests.adults) || 2),
-      children: +(TC.qs('children') || (same && stored.guests && stored.guests.children) || 0)
+      adults: parseInt(TC.qs('adults') || (same && stored.guests && stored.guests.adults) || 2, 10),
+      children: parseInt(TC.qs('children') || (same && stored.guests && stored.guests.children) || 0, 10)
     };
     if (dates.indexOf(bk.date) < 0) bk.date = dates[0];
     var cabinBy = function (t) { return c.cabins.filter(function (x) { return x.type === t; })[0]; };
@@ -440,11 +440,24 @@ $(function () {
       document.getElementById('bkCalendarPrev').disabled = calendarMonth <= firstMonth;
       document.getElementById('bkCalendarNext').disabled = calendarMonth >= lastMonth;
     }
+    var bookingCard = dateField.closest('.booking_card');
+    function isSheet() { return window.matchMedia('(max-width: 575.98px)').matches; }
+    // Focus trap while the calendar is a modal bottom sheet
+    calendar.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !isSheet()) return;
+      var f = [].filter.call(calendar.querySelectorAll('button:not(:disabled)'), function (b) { return b.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
     function closeCalendar(restoreFocus) {
       if (calendar.hidden) return;
       calendar.hidden = true;
       calendarBackdrop.hidden = true;
       dateField.classList.remove('is_open');
+      if (bookingCard) bookingCard.classList.remove('is_cal_open');
+      document.body.classList.remove('sheet-open');
+      calendar.removeAttribute('aria-modal');
       dateInput.setAttribute('aria-expanded', 'false');
       dateField.querySelector('.bk_date_open').setAttribute('aria-expanded', 'false');
       if (restoreFocus) dateInput.focus();
@@ -456,6 +469,8 @@ $(function () {
       calendar.hidden = false;
       calendarBackdrop.hidden = false;
       dateField.classList.add('is_open');
+      if (bookingCard) bookingCard.classList.add('is_cal_open'); // lets the popover escape the scrolling card on desktop
+      if (isSheet()) { document.body.classList.add('sheet-open'); calendar.setAttribute('aria-modal', 'true'); }
       dateInput.setAttribute('aria-expanded', 'true');
       dateField.querySelector('.bk_date_open').setAttribute('aria-expanded', 'true');
       var selected = calendar.querySelector('[data-calendar-date][aria-selected="true"]:not(:disabled)');
@@ -613,7 +628,7 @@ $(function () {
     }
     hidePageLoader();
   }).catch(function () {
-    $root.attr('aria-busy', 'false').html('<div class="container section_gap"><div class="empty_state"><h1 class="h3">We could not load this cruise</h1><p>Please check your connection and try again.</p><button type="button" class="btn btn_primary" onclick="location.reload()">Retry</button></div></div>');
+    $root.attr('aria-busy', 'false').html('<div class="container section_gap"><div class="empty_state"><h1 class="h3">We could not load this cruise</h1><p>Please check your connection and try again.</p><button type="button" class="btn btn_primary" data-retry>Retry</button></div></div>');
     hidePageLoader();
   });
 

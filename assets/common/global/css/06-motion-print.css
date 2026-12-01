@@ -8,7 +8,7 @@
 @keyframes popIn { from { opacity: 0; transform: scale(.85); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 /* Card entering a list (filter / load more) */
-.anim_enter { animation: fadeUp var(--dur-slow) var(--ease-out) both; }
+.anim_enter { animation: fadeUp var(--dur-slow) var(--ease-out) backwards; } /* no persistent transform after it ends */
 
 /* ========== Reduced motion: remove decorative movement, keep state changes usable ========== */
 @media (prefers-reduced-motion: reduce) {
@@ -19,7 +19,9 @@
   .owl-carousel .owl-stage { transition-duration: .01ms !important; }
   .hero_carousel .owl-animated-in, .hero_carousel .owl-animated-out { animation-duration: .01ms !important; }
   .btn, .icon_btn, .counter button, .owl-carousel .owl-nav button, .owl-carousel .owl-dot span { transition-duration: .01ms !important; }
-  @view-transition { navigation: none; }
+  /* large slide-ins and infinite shimmers */
+  .mobile_menu, .tc_popover, .filter_sidebar, .sort_sheet, .custom-backdrop, .tc_sheet_backdrop { transition-duration: .01ms !important; }
+  .lazy_wrap::before, .shake, .chip, .cp_dob_calendar, .cp_dob_backdrop, .bk_calendar { animation: none !important; }
 }
 
 /* ========== Print ========== */

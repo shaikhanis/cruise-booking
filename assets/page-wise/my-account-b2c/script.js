@@ -163,7 +163,7 @@ $(function () {
         '<li>' + TC.icon('calendar', 'ic_sm') + TC.fmt.date(b.sailingDate) + ' · ' + TC.fmt.nights(c.nights) + '</li>' +
         '<li>' + TC.icon('ship', 'ic_sm') + TC.esc(ship.name) + '</li>' +
         '<li>' + TC.icon('bed', 'ic_sm') + TC.esc(cabinName(c, b.cabinType)) + '</li>' +
-        '<li>' + TC.icon('users', 'ic_sm') + b.pax + ' guest' + (b.pax > 1 ? 's' : '') + '</li></ul>' +
+        '<li>' + TC.icon('users', 'ic_sm') + (+b.pax || 0) + ' guest' + (+b.pax > 1 ? 's' : '') + '</li></ul>' +
         '<div class="bk_foot"><div><span class="text_muted small d-block">Total paid</span><strong class="bk_total">' + TC.fmt.price(b.total) + '</strong></div>' +
         '<div class="bk_actions">' + voucher +
         (canChange ? '<button type="button" class="btn btn_light btn_sm" data-act="modify" data-id="' + TC.esc(b.bookingId) + '">' + TC.icon('edit', 'ic_sm') + 'Modify</button>' +
@@ -191,10 +191,10 @@ $(function () {
       row('Departs', TC.esc(port.name) + ', ' + TC.fmt.date(b.sailingDate)) +
       row('Returns', TC.fmt.date(TC.fmt.addDays(b.sailingDate, c.nights))) +
       row('Cabin', TC.esc(cabinName(c, b.cabinType))) +
-      row('Guests', b.pax) +
+      row('Guests', +b.pax || 0) +
       row('Booked on', b.bookedOn ? TC.fmt.date(b.bookedOn) : '—') +
       '<div class="summary_row total"><span>Total paid</span><span>' + TC.fmt.price(b.total) + '</span></div>',
-      '<a class="btn btn_light" href="' + TC.url('cruise-details', { id: c.id }) + '">View cruise</a><button type="button" class="btn btn_primary" onclick="window.print()">' + TC.icon('printer-white', 'ic_sm') + 'Print</button>');
+      '<a class="btn btn_light" href="' + TC.url('cruise-details', { id: c.id }) + '">View cruise</a><button type="button" class="btn btn_primary" data-print>' + TC.icon('printer-white', 'ic_sm') + 'Print</button>');
   }
 
   function showModify(b) {
@@ -214,7 +214,8 @@ $(function () {
     m.$el.find('#modifyForm').on('submit', function (e) {
       e.preventDefault();
       var a = +$('#mdAdults').val(), ch = +$('#mdChildren').val(), dt = $('#mdDate').val();
-      if (a + ch > 4) { $('#mdError').text('A cabin can hold a maximum of 4 guests.').addClass('show'); return; }
+      var cab = c.cabins.filter(function (x) { return x.type === b.cabinType; })[0], cap = cab ? cab.maxOccupancy : 4;
+      if (a + ch > cap) { $('#mdError').text((cab ? cab.name : 'This cabin') + ' sleeps a maximum of ' + cap + ' guests.').addClass('show'); return; }
       if (dt === b.sailingDate && a === adults && ch === children) { $('#mdError').text('Please change the date or number of guests.').addClass('show'); return; }
       patch(b.bookingId, { status: 'Modification requested' });
       m.hide();
@@ -271,8 +272,8 @@ $(function () {
       var p = getProfile();
       $('#pfName').val(p.name); $('#pfEmail').val(p.email); $('#pfCc').val(p.cc); $('#pfPhone').val(p.phone);
       $('#pfDob').val(p.dob); $('#pfCity').val(p.city); $('#pfNat').val(p.nationality);
-      var max = new Date(); max.setFullYear(max.getFullYear() - 18);
-      $('#pfDob').attr({ max: max.toISOString().slice(0, 10), min: '1920-01-01' });
+      var t = TC.fmt.today().split('-'); // local date parts (UTC would be a day early before 05:30 IST)
+      $('#pfDob').attr({ max: (+t[0] - 18) + '-' + t[1] + '-' + (t[1] === '02' && t[2] === '29' ? '28' : t[2]), min: '1920-01-01' });
       $('#pfName').trigger('focus');
     } else { $('#profileEditBtn').trigger('focus'); }
   }

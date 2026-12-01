@@ -79,10 +79,18 @@
       var btn = form.querySelector('[type="submit"]');
       form.dataset.busy = '1';
       TC.setBusy(btn, true);
-      Promise.resolve(handler(form, e)).catch(function (err) { if (window.console) console.warn('[TC] ' + (err && err.message)); })
+      // Promise.resolve().then(): a synchronous throw in handler also lands in catch, so the form never stays busy
+      Promise.resolve().then(function () { return handler(form, e); }).catch(function (err) { if (window.console) console.warn('[TC] ' + (err && err.message)); })
         .then(function () { form.dataset.busy = ''; TC.setBusy(btn, false); });
     });
   };
+
+  /* ---------- CSP-safe actions (no inline onclick): [data-retry] reloads, [data-print] prints ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-retry], [data-print]');
+    if (!t) return;
+    if (t.hasAttribute('data-retry')) window.location.reload(); else window.print();
+  });
 
   /* ---------- Ripple on buttons (transform/opacity only) ---------- */
   document.addEventListener('pointerdown', function (e) {
@@ -195,11 +203,16 @@
   if ('MutationObserver' in window) {
     new MutationObserver(function (muts) {
       if (pending) return;
-      for (var i = 0; i < muts.length; i++) {
-        if (muts[i].addedNodes.length) {
+      // Only real element insertions trigger a rescan – text updates (counters, live regions),
+      // button ripples and toasts are ignored so hot paths don't rescan the whole document every frame.
+      outer: for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType !== 1 || n.classList.contains('ripple') || n.classList.contains('toast_msg')) continue;
           pending = true;
           window.requestAnimationFrame(function () { pending = false; TC.scan(document); });
-          break;
+          break outer;
         }
       }
     }).observe(document.body, { childList: true, subtree: true });
