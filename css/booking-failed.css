@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Thomas Cook Cruise – booking-failed.css
+   Styles used only by pages/booking-failed.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Booking result (confirmation and failure)
+   ========================================================================== */
+
+.result-banner--failed {
+  border-color: #f4c3bf;
+  background-color: var(--color-danger-100);
+}
+
+.result-banner--failed .result-banner__title {
+  color: var(--color-danger-700);
+}
+
+.result-subheading {
+  margin-top: var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+}
+
+.support-list {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.support-list li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-bottom: var(--space-3);
+}

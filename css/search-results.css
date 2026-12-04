@@ -1,0 +1,1084 @@
+/* ==========================================================================
+   Thomas Cook Cruise – search-results.css
+   Styles used only by pages/search-results.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Filter panel
+   ========================================================================== */
+
+/* ---------- Panel header (blue bar, as in the reference) ---------- */
+.filters__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.filters__title {
+  margin: 0 auto 0 0;
+  font: normal normal 600 18px / 1.4 var(--font-primary);
+  color: var(--color-white);
+}
+
+.filters__clear {
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font: normal normal 500 14px / 20px var(--font-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.filters__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.filters__close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.filters__clear:focus-visible,
+.filters__close:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.filters__body {
+  background-color: var(--Blue-blue-1);
+}
+
+.filters__footer {
+  display: none;
+}
+
+/* ---------- Desktop sidebar ----------
+Hidden until data-filter-panel="open". It sits directly under the Filter
+button, which widens to 300px and acts as the panel's blue header (as in
+the reference), so the panel's own header is only used in the drawer. */
+.filters__applied {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .filters {
+    display: none;
+  }
+
+  .srp[data-filter-panel="open"] .filters {
+    display: block;
+    animation: tc-panel-in 320ms var(--ease-out);
+  }
+
+  .filters__header {
+    display: none;
+  }
+
+  .filters__applied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 2px solid #edeef1;
+  }
+
+  .filters__applied-title {
+    margin: 0;
+    font: normal normal 600 14px / 20px var(--font-primary);
+    color: var(--Gray-Mode-950);
+  }
+
+  .filters__applied-clear {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: normal normal 500 14px / 20px var(--font-primary);
+    color: var(--color-primary);
+  }
+
+  .filters__applied-clear:hover {
+    text-decoration: underline;
+  }
+
+  .filters__body {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .filters__backdrop {
+    display: none;
+  }
+}
+
+@media (max-width: 991px) {
+  /* ---------- Mobile / tablet drawer ---------- */
+  .filters {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    visibility: hidden;
+    transition: visibility 0s linear 250ms;
+    /* stay visible while the panel slides out */
+  }
+
+  .filters.is-open {
+    visibility: visible;
+    transition: none;
+  }
+
+  .filters__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(11, 31, 58, 0.55);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .filters.is-open .filters__backdrop {
+    opacity: 1;
+  }
+
+  .filters.is-open .filters__panel {
+    transform: none;
+  }
+
+  .filters__body {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .filters__footer {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    box-shadow: 0 -4px 12px rgba(11, 31, 58, 0.06);
+  }
+}
+
+.filter-group__heading {
+  margin: 0;
+}
+
+/* How many options are selected in this group */
+.filter-group__selected:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-group__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 280ms var(--ease-out), visibility 0s linear 280ms;
+}
+
+.filter-group.is-open .filter-group__content {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 280ms var(--ease-out);
+}
+
+.filter-group__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.filter-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-group__no-match {
+  margin: 8px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--Gray-Mode-500);
+}
+
+/* ---------- Search inside a long option list ---------- */
+.filter-search {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.filter-search__input {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--Gray-Mode-200);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  font: normal normal 400 14px / 20px var(--font-primary);
+}
+
+.filter-search__input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(15, 76, 164, 0.15);
+}
+
+.filter-search img {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.filter-option__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.filter-option__box {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--Gray-Mode-400);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filter-option:hover .filter-option__box {
+  border-color: var(--color-primary);
+}
+
+/* Radio: round box with a white dot */
+.filter-option__input[type="radio"] + .filter-option__box {
+  border-radius: 50%;
+}
+
+.filter-option__count {
+  font-size: 13px;
+  color: var(--Gray-Mode-500);
+}
+
+.filter-option.is-disabled .filter-option__box {
+  border-color: var(--Gray-Mode-200);
+  background-color: var(--Gray-Mode-50);
+}
+
+/* ---------- Price slider ---------- */
+.filter-range__value {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--Gray-Mode-950);
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.range-input__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+Active filter chips (above the results; visible with the panel closed)
+========================================================================== */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.active-filters:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srp[data-filter-panel="open"] .filters,
+  .filter-chip {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Search results
+   ========================================================================== */
+
+/* ---------- Summary band ---------- */
+.srp-summary {
+  position: relative;
+  /* "Modify search" dropdowns open over the sticky toolbar and the results */
+  z-index: var(--z-search);
+  padding-block: var(--space-5) var(--space-6);
+  background: linear-gradient(180deg, var(--Blue-blue-2) 0%, var(--Blue-blue-1) 100%);
+}
+
+.srp-summary__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.srp-summary__title {
+  margin-bottom: var(--space-2);
+  font: normal normal 600 clamp(1.375rem, 2.4vw, 1.75rem) / 1.25 var(--font-primary);
+}
+
+.srp-summary__criteria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.srp-summary__criteria li {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--Gray-Mode-50);
+  font-size: 13px;
+  color: var(--Gray-Mode-950);
+}
+
+.srp-summary__criteria strong {
+  font-weight: 400;
+  color: var(--Gray-Mode-600);
+}
+
+.srp-summary__bar .btn img {
+  width: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.srp-summary__panel {
+  margin-top: var(--space-5);
+  animation: tc-fade-up 260ms var(--ease-out);
+}
+
+.srp-summary__note {
+  margin-top: var(--space-2);
+}
+
+/* ---------- 1. Heading row: count and guest rating ---------- */
+.srp-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.srp-count {
+  margin: 0;
+  font: normal normal 600 18px / 1.4 var(--font-primary);
+  color: var(--Gray-Mode-950);
+}
+
+.srp-count:focus {
+  outline: none;
+}
+
+/* Reference: small bordered box with the average rating and review total */
+.srp-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--Gray-Mode-100);
+  border-radius: 8px;
+  font: normal normal 400 12px / 16px var(--font-primary);
+  color: var(--Gray-Mode-600);
+}
+
+.srp-rating strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--Gray-Mode-950);
+}
+
+.srp-rating__stars {
+  color: var(--color-star);
+  letter-spacing: 1px;
+}
+
+/* ---------- 2. Toolbar ---------- */
+.srp-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "toggle tools" "tabs tabs";
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+.srp-filter-toggle {
+  grid-area: toggle;
+}
+
+.srp-tabs {
+  grid-area: tabs;
+}
+
+.srp-tools {
+  grid-area: tools;
+}
+
+@media (min-width: 992px) {
+  /* Desktop: one row, sticky while the results scroll (as in the reference).
+  The header is not sticky, so the toolbar sticks to the top of the window. */
+  .srp-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "toggle tabs tools";
+    gap: var(--space-4);
+    margin-top: 0;
+    padding-top: 12px;
+    background-color: var(--color-white);
+  }
+
+  .srp-toolbar.is-stuck::before,
+  .srp-toolbar.is-stuck::after {
+    content: "";
+    position: absolute;
+    left: -100vw;
+    right: -100vw;
+    pointer-events: none;
+  }
+
+  .srp-toolbar.is-stuck::before {
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    background-color: var(--color-white);
+  }
+
+  .srp-toolbar.is-stuck::after {
+    top: 100%;
+    height: 10px;
+    background: linear-gradient(rgba(16, 24, 40, 0.1), transparent);
+  }
+
+  /* Filters open: the button widens to the panel width and becomes its header */
+  .srp[data-filter-panel="open"] .srp-toolbar {
+    grid-template-columns: 300px minmax(0, 1fr) auto;
+  }
+}
+
+.srp-toolbar-sentinel {
+  height: 1px;
+}
+
+/* ---------- Filter toggle (reference "Filter (3) »") ---------- */
+.srp-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font: normal normal 600 18px / 144.444% var(--font-primary);
+  letter-spacing: 0.032px;
+  transition: background-color var(--transition-fast), border-radius 200ms ease;
+}
+
+.srp-filter-toggle:hover {
+  background-color: var(--color-blue-700);
+}
+
+.srp-filter-toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.srp-filter-toggle__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Number of active filters (yellow bubble) */
+.srp-filter-toggle__count:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 200px;
+  background-color: var(--color-secondary);
+  color: var(--Gray-Mode-950);
+  font: normal normal 600 14px / 20px var(--font-primary);
+  transition: opacity 200ms ease;
+}
+
+/* The arrow points right (») when closed and left («) when open */
+.srp-filter-toggle__arrow {
+  transition: transform 400ms var(--ease-out);
+}
+
+.srp[data-filter-panel="open"] .srp-filter-toggle__arrow {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 992px) {
+  .srp[data-filter-panel="open"] .srp-filter-toggle {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+  }
+
+  /* The panel lists the active filters itself */
+  .srp[data-filter-panel="open"] .srp-filter-toggle__count {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 991px) {
+  /* Below 992px the panel is a drawer: compact button, no sidebar arrow */
+  .srp-filter-toggle {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .srp-filter-toggle__arrow {
+    display: none;
+  }
+}
+
+/* ---------- Category tabs ---------- */
+.srp-tabs {
+  min-width: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--Gray-Mode-200);
+  border-radius: 8px;
+  background: var(--Gray-Mode-25);
+  contain: paint;
+  /* keeps the scroller from widening the page on mobile Chrome */
+}
+
+.srp-tabs__scroll {
+  display: flex;
+  gap: 12px;
+  padding: 0 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.srp-tabs__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade at the right edge hints that more tabs scroll into view */
+.srp-tabs {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.srp-tab[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+
+/* ---------- Compare, sort, grid/list ---------- */
+.srp-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.srp-tools__divider {
+  width: 1px;
+  height: 28px;
+  background-color: var(--Gray-Mode-200);
+}
+
+.srp-compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: normal normal 500 14px / 20px var(--font-primary);
+  color: var(--Gray-Mode-950);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.srp-compare input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.srp-compare__box {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--Gray-Mode-400);
+  border-radius: 4px;
+  background-color: var(--color-white);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.srp-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.srp-sort__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  background-color: var(--color-primary);
+}
+
+.srp-sort .form-label {
+  margin: 0;
+  font: normal normal 500 14px / 20px var(--font-primary);
+  color: var(--Gray-Mode-950);
+  white-space: nowrap;
+}
+
+.srp-sort .tc-select__trigger {
+  width: auto;
+  min-width: 200px;
+  min-height: 40px;
+  padding: 8px 36px 8px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  box-shadow: none;
+  font: normal normal 500 14px / 20px var(--font-primary);
+  color: var(--Gray-Mode-950);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.srp-sort .tc-select__trigger:hover,
+.srp-sort .tc-select__trigger:focus {
+  border-color: var(--Gray-Mode-200);
+  background-color: var(--color-white);
+}
+
+.srp-sort .tc-select__trigger:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.view-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.view-toggle__button[aria-pressed="true"] {
+  background-color: var(--color-primary);
+}
+
+.view-toggle__button[aria-pressed="true"] img {
+  filter: brightness(0) invert(1);
+}
+
+@media (min-width: 992px) and (max-width: 1279px) {
+  /* Laptops: the sort label is dropped to give the category tabs room */
+  .srp-sort .form-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}
+
+@media (max-width: 991px) {
+  /* Tablets and phones: [Filter] [sort][grid/list] on one row, tabs below.
+  Compare is a desktop feature (a side-by-side table needs the width). */
+  .srp-compare,
+  .srp-tools__divider {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  /* Phones: tighter spacing leaves room for the sort box */
+  .srp-toolbar {
+    gap: var(--space-2);
+  }
+
+  .srp-filter-toggle {
+    padding: 0 12px;
+  }
+
+  .srp-filter-toggle__label {
+    gap: 6px;
+  }
+
+  .srp-tools {
+    gap: var(--space-2);
+  }
+
+  .view-toggle {
+    gap: 4px;
+  }
+
+  .srp-sort {
+    flex: 1;
+  }
+
+  .srp-sort__icon,
+  .srp-sort .form-label {
+    display: none;
+  }
+
+  .srp-sort .tc-select__trigger {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 28px 8px 10px;
+    background-position: right 8px center;
+    font-size: 13px;
+    border-color: var(--Gray-Mode-200);
+    background-color: var(--color-white);
+  }
+}
+
+/* ---------- 3. Layout: [filter panel] [results] ---------- */
+.srp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.results {
+  min-width: 0;
+  padding-top: var(--space-5);
+}
+
+@media (min-width: 992px) {
+  .srp[data-filter-panel="open"] .srp-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+Results list (columns from the two layout states – see top of section)
+========================================================================== */
+.results__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 576px) {
+  .srp[data-view-mode="grid"] .results__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .srp[data-view-mode="grid"] .results__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .srp[data-view-mode="grid"][data-filter-panel="open"] .results__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Cards fade up as they are added. "Load more" adds 9 at a time, so the
+delay pattern repeats every 9 items (9n+2 … 9n+9). Switching grid/list
+or opening filters does not re-insert cards, so it does not replay this. */
+.results__list .cruise-list-item {
+  animation: tc-fade-up 400ms var(--ease-out) both;
+}
+
+/* Compare checkboxes on the cards appear only in compare mode */
+.srp[data-compare="on"] .cruise-card__compare {
+  display: inline-flex;
+}
+
+/* ---------- Load more ---------- */
+.results__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.results__progress {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--Gray-Mode-600);
+}
+
+/* How much of the result list is visible; grows with transform (no layout work) */
+.results__progress-bar {
+  width: 200px;
+  max-width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background-color: var(--Gray-Mode-100);
+}
+
+.results__progress-bar span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 400ms var(--ease-out);
+}
+
+/* Reference: outlined pill "Load More ⌄" */
+.btn_loadMore {
+  margin-top: var(--space-2);
+  padding: 11px 20px;
+  font: normal normal 400 16px / 150% var(--font-primary);
+  letter-spacing: 0.024px;
+}
+
+.btn_loadMore img {
+  transition: transform var(--transition-fast);
+}
+
+.btn_loadMore:hover img {
+  filter: brightness(0) invert(1);
+  transform: translateY(2px);
+}
+
+/* ==========================================================================
+Compare tray and table
+========================================================================== */
+.compare-tray {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-tray);
+  border-top: 1px solid var(--Gray-Mode-100);
+  background-color: var(--color-white);
+  box-shadow: 0 -10px 24px -12px rgba(16, 24, 40, 0.25);
+  animation: tc-tray-up 300ms var(--ease-out);
+}
+
+.compare-tray[hidden] {
+  display: none;
+}
+
+.compare-tray__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-3);
+}
+
+.compare-tray__count {
+  margin: 0;
+  font: normal normal 600 14px / 20px var(--font-primary);
+  color: var(--Gray-Mode-950);
+}
+
+.compare-tray__list {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-tray__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.compare-tray__actions .btn:disabled {
+  opacity: 0.5;
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--Gray-Mode-100);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  width: 30%;
+  font: normal normal 600 15px / 1.35 var(--font-primary);
+  color: var(--Gray-Mode-950);
+}
+
+.compare-table thead th:first-child,
+.compare-table tbody th {
+  width: 16%;
+  font-weight: 500;
+  color: var(--Gray-Mode-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results__list .cruise-list-item,
+  .compare-tray {
+    animation: none;
+  }
+}
+
+/* Compare columns share the width equally, so the photos line up */
+.compare-table {
+  table-layout: fixed;
+}
+
+.compare-table thead th:first-child {
+  width: 170px;
+}
+
+/* ==========================================================================
+   Filter chips (applied filters and the compare tray)
+   The chips are cloned from <template> elements by search-results.js.
+   ========================================================================== */
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--Blue-blue-1);
+  animation: tc-fade-up 200ms var(--ease-out);
+  font-size: var(--font-size-sm);
+  color: var(--color-navy-700);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.filter-chip:hover {
+  border-color: var(--color-blue-700);
+  background-color: var(--Blue-blue-2);
+}
+
+.filter-chip__text {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-chip__remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--Gray-Mode-100);
+}
+
+.filter-chip img {
+  width: 14px;
+  height: 14px;
+}
+
+/* "Lowest" price badge in the compare table */
+.compare-table__best {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-success-100);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-success-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-chip {
+    animation: none;
+  }
+}
+
+/* Sort list: wide enough for every option on one line, aligned to the right edge */
+.srp-sort .tc-select__panel {
+  left: auto;
+  right: 0;
+  min-width: 240px;
+}
+
+.srp-sort .tc-select__list [role="option"] {
+  white-space: nowrap;
+}
+
+/* Cards fade up when they appear (first load, Load More, filtering) */
+.results__list > .cruise-list-item:not([hidden]) {
+  animation: tc-fade-up 380ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results__list > .cruise-list-item:not([hidden]) {
+    animation: none;
+  }
+}

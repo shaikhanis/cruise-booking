@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Thomas Cook Cruise – payment.css
+   Styles used only by pages/payment.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Checkout (passenger details and payment)
+   ========================================================================== */
+
+/* ---------- Payment ---------- */
+.payment-methods {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .payment-methods {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.payment-methods .choice span {
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+}
+
+.payment-methods .choice img {
+  width: 28px;
+  height: 20px;
+}
+
+.payment-panel {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+}
+
+.secure-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.secure-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.demo-scenarios {
+  border: 2px dashed var(--color-gold-500);
+  background-color: var(--color-gold-100);
+}
+
+.demo-scenarios .panel__title {
+  color: var(--color-gold-text);
+}
+
+.promo-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.promo-row .form-control {
+  flex: 1;
+  text-transform: uppercase;
+}

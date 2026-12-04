@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Thomas Cook Cruise – about-us.css
+   Styles used only by pages/about-us.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Content pages
+   ========================================================================== */
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+/* ---------- About ---------- */
+.content-split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .content-split {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.content-figure {
+  margin: 0;
+}
+
+.content-figure img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+.cta-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.cta-band p {
+  margin: 0;
+  color: var(--color-gray-200);
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

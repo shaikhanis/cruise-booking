@@ -1,270 +1,172 @@
-# Thomas Cook Cruises – static cruise booking website
+# Thomas Cook Cruises – static frontend
 
-A fully responsive, multi-page **cruise booking website** built with HTML, CSS and jQuery only. It follows the conventions of the existing Thomas Cook front-end project:
+A complete cruise booking UI for the Thomas Cook B2B (agent) journey, written as **plain static HTML, CSS and jQuery**.
 
-- Bootstrap 5.0.2, jQuery 3.7.1 and Owl Carousel 2.3.4, loaded from `assets/library/`
-- local Poppins and Playfair Display fonts
-- snake_case class names and `:root` colour variables
-- one folder per page
+- Every heading, card, price, form and option is written in the HTML files.
+- JavaScript only reacts to the user: menus, modals, sliders, filters, sorting, Load More, form checks.
+- There is no API, AJAX, `fetch`, backend, database, `localStorage` or `sessionStorage`.
+- There is no build step and no framework. Nothing is minified apart from the vendor libraries.
 
-**No third-party URLs are used anywhere.** There is no CDN, no web fonts, no remote images and no external API. Every image is generated locally.
+> Static frontend milestone. API integration starts only after this UI is approved.
 
 ---
 
-## 1. How to run
-
-**Recommended: a local web server.** It needs Node.js 18+ and no npm install.
+## 1. Run it
 
 ```bash
-node tools/serve.js          # → http://localhost:8080/
-node tools/serve.js 3000     # custom port
+node tools/serve.js 8080        # http://localhost:8080/   (Node 18+, no npm install)
 ```
 
-`tools/serve.js` is a zero-dependency static server:
-
-- maps folders to `index.html`
-- serves `404.html` for unknown paths
-- sends security headers (CSP `default-src 'self'`, `nosniff`, `X-Frame-Options`, `Referrer-Policy`)
-
-**Opening as a file also works.** Open `index.html` directly. Cruise data loads with `fetch('assets/data/cruises.json')`; on `file://`, where fetch is blocked, the site automatically injects `assets/data/cruises.js` (a `window.CRUISE_DATA` copy) instead. All links point at `…/index.html`, so navigation works without a server.
-
-**Deploying:** upload the folder as-is to any static host (Apache, Nginx, IIS, S3, Azure Static Web Apps).
-
-- Configure `404.html` as the error document for the site root.
-- Exclude `tools/` and `README.md` from the deployment.
-- Add absolute `<link rel="canonical">` and `og:url` tags once the production domain is known.
+The dev server sends a strict Content-Security-Policy. Its `connect-src 'none'` makes the browser block every fetch/XHR, which proves the pages make no network calls. Opening `index.html` straight from disk also works.
 
 ---
 
 ## 2. Folder structure
 
 ```text
-d:\cruise
-├── index.html                    1  Cruise landing page (home)
-├── search-result/index.html      2  Search results (filters, sort, grid/list, progressive loading)
-├── cruise-details/index.html     3  Cruise details (?id=TCC1001 … TCC1024)
-├── cabin-passenger/index.html    4  Cabin & passenger details, add-ons
-├── payment/index.html            5  Payment (card/UPI/net banking/wallet – mock)
-├── booking-confirmation/index.html 6  Confirmation + printable voucher
-├── offers/index.html             7  Offers & coupon codes
-├── destinations/index.html       8  Destinations & themes (#themes)
-├── cruise-lines/index.html       9  Cruise lines & ships (#<line-id>)
-├── my-account-b2c/index.html    10  Customer account (#bookings #profile #wishlist)
-├── my-account-b2b/index.html    11  Travel-agent dashboard (commission, markup, quotes)
-├── login/index.html             12  Login / register (B2C + B2B, OTP mock)
-├── about-us/index.html          13  About us
-├── contact-us/index.html        14  Contact us (enquiry + call-back forms)
-├── blogs/index.html             15  Blog listing
-├── blog-detail/index.html       15  Blog article (?id=<blog-id>)
-├── faq/index.html               16  FAQ (search + categories)
-├── privacy-policy/ terms-of-use/ cookie-policy/ disclaimer/   17  Legal pages
-├── 404.html                     18  Not-found page (root level)
-├── sitemap/index.html           19  Sitemap – every page and deep link
-├── assets/
-│   ├── common/global/style.css   ← design tokens + shared components (header, footer, cards, forms…)
-│   ├── common/global/custom.js   ← window.TC API: data loader, partials, card, search widget, validation, booking store, pricing
-│   ├── common/searchResultPage/  (pre-existing project files – untouched, not used by these pages)
-│   ├── page-wise/<page>/style.css + script.js   ← one pair per page (legal/ and account/ are shared)
-│   ├── data/cruises.json         ← cruise data (24 cruises, 8 destinations, 6 lines, 10 ships)
-│   ├── data/cruises.js           ← same data as window.CRUISE_DATA (file:// fallback)
-│   ├── images/<category>/…       ← all generated images (see §6)
-│   ├── fonts/                    (existing Poppins + Playfair Display)
-│   └── library/                  (existing Bootstrap, jQuery, Owl Carousel, intl-tel-input)
-└── tools/                        ← dev-only Node scripts (not deployed)
-    ├── seed.js                   destinations / lines / ships definitions shared by generators
-    ├── generate-data.js          builds assets/data/cruises.json + cruises.js
-    ├── generate-images.js        builds every SVG in assets/images (except common-img & searchResultPage)
-    ├── rasterize-og.js           og-image.svg → og-image.png via local headless Chrome
-    ├── serve.js                  local static server
-    └── qa-shot.js                headless-Chrome QA: screenshots, console errors, overflow, alt text
+index.html                  Home / cruise search
+404.html                    Not-found page (served for unknown URLs)
+pages/
+  search-results.html       SRP: 24 cruise cards, filters, sort, grid/list, compare, Load More
+  cruise-details.html       PDP: sample cruise TCC1004 (gallery, itinerary, ship, cabins, fare)
+  tour-details.html         Day-by-day itinerary of the same cruise
+  passenger-details.html    Guest, contact and emergency details (2 adults + 1 child)
+  payment.html              Card / UPI / net banking, promo code, demo outcome
+  confirmation.html         Booking confirmed (demo)
+  booking-failed.html       Payment failed (demo) with retry
+  destinations.html, destination-details.html, cruise-lines.html, ship-details.html
+  about-us.html, contact-us.html, faq.html
+  terms-and-conditions.html, privacy-policy.html, cancellation-policy.html
+css/
+  common.css                Every page: tokens, fonts, header, footer, buttons, forms, cards, modals…
+  <page>.css                Styles used only by that page (same name as the page)
+js/
+  common.js                 Every page: header menus, mobile menu, modals, validation, search bar, sliders…
+  <page>.js                 Interactions used only by that page
+assets/
+  images/                   Photos, icons and logos
+  fonts/                    Poppins and Playfair Display
+  library/                  jQuery 3.7, Bootstrap 5, Owl Carousel 2.3.4 (vendor, minified as shipped)
+tools/
+  serve.js                  Local server
+  qa/                       Automated checks (see §7)
 ```
 
-**Page anatomy.** Every page uses the same skeleton:
+### What each page loads
 
-- `<div id="site-header">`, which `custom.js` replaces with the shared header and mobile menu
-- `<main id="main">`
-- `<div id="site-footer">`, which becomes the newsletter band and footer. Add `data-newsletter="false"` to hide the band.
+Each page loads the vendor libraries, then **`common.css` + its own CSS** and **`common.js` + its own JS**, all scripts with `defer`. Site CSS/JS links carry a version stamp (`common.css?v=20261204`) so browsers fetch the new files after a release; change the date on every page when you deploy. A page without page-specific styles or behaviour loads only the common file.
 
-`<body data-root="../" data-page="<slug>">` tells the partials how to build relative links and which nav item is active.
-
-**Carousel and loading behavior.** Home-page content carousels, the hero carousel, and similar cruises use the local Owl Carousel 2 library. `tools/build.js` includes Owl's CSS and JavaScript only on pages that initialize it. Carousels do not loop; their accessible previous/next controls are positioned over the slide area. The hero uses Owl's fade transition and accessible play, previous/next, and dot controls, and pauses autoplay at the last slide. Carousels pause autoplay when out of view, hovered, focused, or when reduced motion is preferred. The SRP renders its local skeleton cards before cruise data is ready; selecting either result view opens the filters panel or mobile filter drawer. Cruise details adds a loading transition while data is prepared, floating booking-field labels, and a custom calendar that only enables available sailings. The cabin and passenger page uses the local accessible `TC.Select` listbox for guest choices and country code, floating labels for text fields, and a custom DOB calendar with age-appropriate date limits and ISO-formatted booking values.
-
-**Pass data between pages:**
-
-- **URL query strings** carry search parameters and the `id` on the details pages.
-- **`sessionStorage.tcc_booking`** holds the booking in progress: cruise, date, cabin, guests, passengers, add-ons, coupon and hold timer.
-- **`sessionStorage.tcc_last_booking`** feeds the confirmation page.
-- **`localStorage`** keeps the wishlist (`tcc_wishlist`), booking summaries (`tcc_bookings`), mock login (`tcc_user`: name and role only) and B2B markup (`tcc_b2b_markup`).
-
----
-
-## 3. Changing the theme
-
-All colours, fonts, spacing, radii and shadows are CSS variables at the top of `assets/common/global/style.css`:
-
-```css
-:root {
-  --color-primary: #0B1F3A;     /* deep navy  – headings, footer, header strip */
-  --color-secondary: #0E5A8A;   /* ocean blue – primary buttons, links */
-  --color-accent: #D4A84B;      /* warm gold  – CTAs, highlights */
-  --color-accent-text: #8A6416; /* gold used as text on white (WCAG AA) */
-  --font-primary: "Poppins", system-ui, …;
-  --font-heading: "Playfair Display", Georgia, …;
-  --space-1 … --space-8; --radius-*; --shadow-*;
-}
-```
-
-Change a value once and every page updates. Keep `--color-accent-text` at a 4.5:1 contrast ratio or better against white.
-
-**Contact details and pricing constants** (phone, email, hours, GST rate, port charge, cabin-hold minutes) live in `TC.config` at the top of `assets/common/global/custom.js`. The phone number and email shipped are **placeholders**: replace them before launch.
-
----
-
-## 4. Adding or editing a cruise
-
-**Option A – generator (recommended):**
-
-1. Edit `tools/seed.js` for new destinations, ports (map x/y on an 800×500 grid), cruise lines or ships.
-2. Add a row to the `plan` array in `tools/generate-data.js`, for example:
-
-   ```js
-   ['mediterranean', 'azure-odyssey', 'barcelona', 9, 'Spain, France & Italy Discovery', ['family'], ['new']],
-   ```
-
-   The fields are destination, ship, departure port, nights, title, themes and tags (`deal` / `bestseller` / `new`).
-3. Run `node tools/generate-data.js`. It rewrites both `cruises.json` and `cruises.js`.
-4. For a new destination, ship or line, also run `node tools/generate-images.js` to create its artwork.
-
-**Option B – by hand:** copy an object in `assets/data/cruises.json` → `cruises[]`.
-
-- Give it a unique `id` (for example `TCC1025`) and make sure `destinationId`, `lineId`, `shipId` and each `itinerary[].portId` exist.
-- Copy the same change into `cruises.js` so file:// browsing stays in sync.
-
-New cruises appear automatically in search, filters, the home page, the sitemap and similar-cruise lists.
-
----
-
-## 5. Booking flow and mock payment
-
-`Search → Cruise details → Book Now → Cabin & passengers → Payment → Confirmation`
-
-**Pricing:**
-
-- Adult fare = cabin price per person.
-- Child fare = 50% of that.
-- Port charges = ₹1,200 per guest per night.
-- GST = 5% on fare + add-ons − discount.
-
-**Coupon codes:** `EARLY15`, `KIDSFREE`, `LOVEATSEA`, `SAILNOW`, `SUITEUP`, `FIRSTSAIL`. Each has a minimum fare.
-
-**Payment is a front-end mock only.** No gateway is called and no network request is made.
-
-- Test card `4111 1111 1111 1111` with any future expiry succeeds.
-- A card number ending `0002` simulates a decline.
-
-**Privacy and PCI safeguards:**
-
-- Card numbers and CVV are never stored; only the brand and last 4 digits are kept.
-- Passport numbers are stored masked.
-- Email and phone are shown masked.
-- Passwords are never stored.
-
-**Demo / QA mode.** Add `?demo=1` to `cabin-passenger`, `payment`, `booking-confirmation`, `my-account-b2c` or `my-account-b2b` to seed sample data.
-
----
-
-## 6. Generated images (all local, `assets/images/`)
-
-All artwork is original vector illustration created by `tools/generate-images.js`: 90 illustrations plus 295 icon files including colour variants. Every SVG parses as valid XML. Cruise lines, ships and people are **fictional**.
-
-| Folder | Files |
-|---|---|
-| `hero/` | hero-home, banner-search, banner-offers, banner-destinations, banner-cruise-lines, banner-about, banner-contact, banner-blog, banner-faq, banner-legal, banner-account, login-side, 404-ship (.svg) |
-| `ships/` | azure-odyssey, azure-serenade, meridian-majesty, meridian-aurora, lumina-voyager, lumina-radiance, nordic-polaris, coral-explorer, coral-breeze, pearl-empress |
-| `destinations/` | caribbean, mediterranean, alaska, norwegian-fjords, southeast-asia, arabian-gulf, australia-new-zealand, indian-coast |
-| `maps/` | one stylised region map per destination (same 8 names) |
-| `cabins/` | inside, oceanview, balcony, suite |
-| `onboard/` | deck, dining, spa, pool, theatre, kids-club |
-| `deck-plans/` | deck-05, deck-08, deck-10, deck-12 |
-| `cruise-lines/` | azure-horizon, grand-meridian, lumina-seaways, nordic-star, coral-crown, pearl-orient (logos) |
-| `offers/` | offer-early-bird, offer-family, offer-honeymoon, offer-last-minute, offer-luxury, offer-expedition |
-| `blogs/` | blog-first-cruise, blog-packing, blog-fjords, blog-family, blog-food, blog-asia |
-| `avatars/` | avatar-01 … avatar-08 |
-| `payments/` | visa, mastercard, amex, rupay, diners, upi, netbanking, wallet, secure-badge |
-| `brand/` | logo-cruises-mark.svg, og-image.svg, **og-image.png** (1200×630, for social sharing) |
-| `icons/` | 73 line icons (anchor, ship, calendar, users, moon, map-pin, wifi, pool, spa, credit-card, upi, shield…) each in default, `-primary`, `-white` and `-gold` colours, plus star / heart-fill |
-
-The existing `common-img/logo.png` (Thomas Cook logo) and `favicon.png` are reused. The full machine list is in `tools/generated-images.txt`.
-
----
-
-## 7. QA checklist and results (1 December 2026)
-
-QA was run with `node --experimental-websocket tools/qa-shot.js <outDir> <pages…> 360 768 1024 1440`. It uses local headless Chrome over DevTools and serves the site through `tools/serve.js`.
-
-### Responsive checks – 23 pages × 4 widths = 92 runs, all passed
-| Check | 360 | 768 | 1024 | 1440 |
-|---|---|---|---|---|
-| No horizontal overflow (scrollWidth ≤ viewport) | ✅ | ✅ | ✅ | ✅ |
-| No console errors / uncaught exceptions | ✅ | ✅ | ✅ | ✅ |
-| No broken images, every `<img>` has `alt` | ✅ | ✅ | ✅ | ✅ |
-| Exactly one `<h1>` per page | ✅ | ✅ | ✅ | ✅ |
-| Header nav fits on one line (no wrapping) | n/a (hamburger) | n/a | ✅ | ✅ |
-
-**What was tested:**
-
-- **Pages covered:** home, search-result, cruise-details (TCC1005), cabin-passenger, payment, booking-confirmation (the last three in `?demo=1`), offers, destinations, cruise-lines, blogs, blog-detail, about-us, contact-us, login, my-account-b2c, my-account-b2b, faq, privacy-policy, terms-of-use, cookie-policy, disclaimer, sitemap and 404.
-- **Empty and error states:** no-results search, invalid cruise/blog id, and checkout with an empty store.
-- **Interactions** (scripted in headless Chrome):
-  - filter drawer, sort sheet, back/forward through URL state
-  - gallery lightbox, cabin selection, Book Now
-  - full checkout: validation errors, occupancy limits, coupon, every payment tab, Luhn, expiry and CVV checks, declined card, successful card, hold-expiry modal
-  - print voucher (print-media emulation), login/OTP/register, B2C cancel/modify, B2B markup and CSV export
-
-**Touch targets.** All controls are at least 44px except two cases that are acceptable:
-
-- inline text links inside paragraphs and address blocks (exempt under WCAG 2.5.8)
-- 20px checkboxes and visually hidden radio inputs whose clickable labels are 44px or larger
-
-**Still to do by hand on real devices:** iOS Safari, Android Chrome, Firefox and Edge, including keyboard-only and screen-reader passes (NVDA / VoiceOver). The code uses only standards-based features: CSS Grid, flex `gap`, `aspect-ratio`, `position: sticky`, custom accessible month and destination pickers, and `Intl.NumberFormat`.
-
-### Lighthouse targets (≥ 90 in every category)
-Lighthouse was **not run** in this environment, because the CLI needs a network install. Run Chrome DevTools → Lighthouse on `http://localhost:8080/` for each page (mobile and desktop).
-
-| Category | Target | Built-in support |
+| Page | CSS | JS |
 |---|---|---|
-| Performance | ≥ 90 | SVG imagery (most < 12 KB), lazy-loaded below-fold images with width/height (no CLS), hero `fetchpriority="high"` + preload, `font-display: swap`, only 4 Poppins + 2 Playfair weights loaded, scripts at end of body, JSON data ≈ 15 KB gzipped |
-| Accessibility | ≥ 90 | skip link, landmarks, labelled controls, ARIA tabs/accordions/dialogs, focus trap in drawers/menus, visible focus ring, AA contrast tokens, `prefers-reduced-motion` |
-| Best Practices | ≥ 90 | no console errors, no third-party requests, CSP-compatible (no inline event handlers), HTTPS-ready |
-| SEO | ≥ 90 | unique title + meta description per page, Open Graph/Twitter tags, semantic headings, crawlable links, sitemap page, `noindex` on 404/not-found states |
+| index.html | common + index | common + index |
+| search-results | common + search-results | common + search-results |
+| cruise-details | common + cruise-details | common + cruise-details |
+| tour-details | common + tour-details | common |
+| passenger-details | common + passenger-details | common + passenger-details |
+| payment | common + payment | common + payment |
+| confirmation | common + confirmation | common + confirmation |
+| booking-failed | common + booking-failed | common + booking-failed |
+| destinations, destination-details, cruise-lines, ship-details, about-us | common + own | common |
+| contact-us, faq | common + own | common + own |
+| legal pages, 404 | common | common |
 
-**Performance actions before launch:**
-
-1. Replace `assets/library/jquery/jquery.js` (about 280 KB, unminified) with `jquery.min.js` (about 87 KB) of the same 3.7.1 version.
-2. Enable gzip or brotli and long cache headers on the server.
-3. Optionally convert the TTF fonts to WOFF2.
-
-### External-URL verification (`grep -rn "http"`)
-| Scope | Result |
-|---|---|
-| All authored HTML / CSS / JS / JSON (23 pages, `assets/common/global`, `assets/page-wise`, `assets/data`) | **0 matches** |
-| Generated SVGs | only `xmlns="http://www.w3.org/2000/svg"`, the XML namespace identifier SVG requires; it is not a network request |
-| `assets/library/*` (existing third-party files) | license/source comments only (jQuery 52, Bootstrap 7, Owl 3, intl-tel-input 1); no runtime requests |
-| `tools/*` (dev only, not deployed) | `127.0.0.1` / `localhost` URLs for the local server and headless Chrome |
-| **Pre-existing** `assets/images/common-img/chevron-right-w.svg`, `log-out.svg`, `user-02.svg` | contain a **VS Code Live Server auto-reload `<script>`** (opens a WebSocket) that was accidentally saved into the files. It is not used by the new pages, and SVGs loaded via `<img>` never execute scripts, but delete the `<!-- Code injected by live-server -->` block before reusing these icons. |
+Owl Carousel is loaded only on the pages that have sliders (home, search results, cruise details).
 
 ---
 
-## 8. Notes and known limitations
+## 3. Vendor libraries
 
-- **Overlay rule (do not break):** never give `<main>` (or any ancestor of a drawer, sheet or calendar) a `transform`, `filter`, `will-change`, or an animation whose fill persists. That makes it a stacking context, and every `position: fixed` overlay inside it renders *under* the body-level backdrop, header and sticky bars. This is what broke the mobile SRP filter drawer. The page fade-in in `02-base.css` is opacity-only with `fill-mode: backwards` for this reason.
-- **Popovers:** closed `.tc_popover`s carry `.is_closed` (`display: none`) so they can never widen the page; they come back into layout only while opening or open.
-- **Storage minimisation (DPDPA):** after payment, `tcc_last_booking` keeps masked email and phone and no dates of birth. `tcc_bookings` keeps only the lead's initial and surname.
+| Library | Why it is kept |
+|---|---|
+| jQuery 3.7 | All site scripts are written in simple jQuery. |
+| Bootstrap 5 (CSS + bundle) | Grid, modals, tabs (mega menu, footer), collapse, toasts. Modals open from `data-bs-toggle="modal"` in the HTML. |
+| Owl Carousel 2.3.4 | Offers, featured cruises, destinations, ships, reviews and similar-cruise sliders. |
 
-- **Search results:** show six cruises initially, add three per “Load More” click, and collapse to six with “Show Less”. Desktop filters are closed by default; opening them changes the grid to two columns. The page has no pagination.
-- **Libraries:**
-  - The destination, departure month, duration, port and traveller controls use local custom accessible components; no native date field or select is used in the home search widget.
-  - intl-tel-input is present but its flag sprite images (`img/flags.png`) are missing, so phone fields use a local country-code select.
-- **Placeholder content:** the legal pages are **template text** and must be reviewed by Legal. Fill in the grievance officer and registered office details.
-- **Demo-only features:** login, OTP, payments, bookings and the B2B dashboard are front-end mocks. Connect them to real APIs over HTTPS, with server-side validation and authentication, before production.
-- **Headless Chrome on this machine:** opening pages over `file://` in headless Chrome stalls on larger files, which looks like an environment file-filter issue. Use `tools/serve.js` for automated QA. Normal desktop browsers open the files directly.
+---
+
+## 4. HTML conventions
+
+- **Shared blocks are marked with comments** and are identical on every page: `<!-- ===== Header … -->`, `<!-- ===== Main content … -->`, `<!-- ===== Newsletter + footer … -->`, `<!-- ===== Modals … -->`, `<!-- ===== Scripts … -->`. When you change the header or footer, change it on every page (paths in `pages/` start with `../`).
+- **The header is the signed-in agent state** (B2B): agent name, session time, masked customer ID (`••••4821`), Change Customer ID, My Onbehalf Bookings, Adhoc Bookings, Log Out. *Log Out* opens the agent login modal. Its OTP steps are UI only: no sign-in happens.
+- **Meaningful class names** mark the data: `cruise-card__title`, `cruise-card__price`, `meta-list`, `rating__score`…
+- **Search results cards carry their facts as data attributes** on the `<li class="cruise-list-item">`. jQuery filters and sorts on these:
+
+  ```html
+  <li class="cruise-list-item" data-cruise-id="TCC1007" data-order="1"
+      data-destination="alaska" data-port="seattle" data-line="azure-horizon" data-ship="azure-serenade"
+      data-duration="5-7" data-nights="7" data-price="75000" data-rating="4.8" data-reviews="757"
+      data-months="2027-05 2027-06" data-sailing="2027-05-15" data-cabins="inside balcony" data-category="bestseller offers">
+  ```
+
+- **Form rules are written on the fields** and checked by `TC.validateForm` in `common.js`: `required`, `type="email"`, `data-pattern="regex"`, `min`/`max` (dates), `data-match="#otherField"`, `data-error="message"`. The error text goes into the element named `…-error` in `aria-describedby`.
+- **Floating labels:** `<div class="floating-control"><input placeholder=" " …><label class="form-label">…</label></div>`. The label moves up in CSS when the field is focused, filled or autofilled. Dropdowns and dates use `floating-control--raised`.
+- **Dropdowns are custom, never a native `<select>`.** Markup: `.tc-select[data-select]` holds an `<input type="hidden">` (the value, with `name`, `required`, `data-error`), a `button.tc-select__trigger` and a `ul[role=listbox]` of `li[role=option][data-value]`. Mouse, keyboard (arrows, Home/End, Enter, Escape) and screen readers are handled in `common.js`. Set a value from code with `TC.setSelectValue("#id", "value")`. The static audit fails if a `<select>` appears.
+- **Date fields are a custom calendar, never `type="date"`.** Markup: `.tc-datepicker[data-datepicker]` holds the hidden value (`YYYY-MM-DD`, with `min`/`max`), the trigger button and the calendar panel. The calendar's month and year dropdowns, arrows and Clear button are in the HTML; `common.js` creates only the day buttons for the month on screen. Keyboard: arrows (day/week), Page Up/Down (month), Home/End (week), Enter, Escape.
+- **Templates:** the few repeated bits that depend on the user's choices (filter chips, compare tray items) are cloned from `<template>` elements in the page. The compare table fills its cells from the selected cards. All text is set with `.text()`.
+
+---
+
+## 5. Behaviour notes
+
+### Search results
+
+- Two independent states sit on `<section id="srp">`:
+  - `data-view-mode="grid|list"` changes only with the grid/list buttons.
+  - `data-filter-panel="open|closed"` changes only with the Filter button.
+- CSS sets the columns: grid 3 columns with filters closed, 2 with filters open; list is always 1 horizontal card. Filtering, sorting and Load More never change the view.
+- 9 cards show at first. Load More shows 9 more of the existing cards. A new filter or sort starts again at 9.
+- Filters, category tabs, sort and view are mirrored in the URL (`?destination=alaska&view=list`). Links from the home page and footer use the same parameters.
+- On screens under 992px the filter panel is a drawer: focus is held inside, Escape closes it, and the page is scroll-locked.
+
+### Booking journey (static demo)
+
+- Home search → results → cruise details → passenger details → payment → confirmation (or failed).
+- Every card opens the same sample cruise details page; `?id=` in the link shows where the real ID will go.
+- Choices made on one page are **not** carried to the next. Each page shows its own static sample booking. That is the API integration point.
+- Payment never keeps card data. Fields are cleared on submit, nothing goes in the URL, and confirmation/failure pages show only the last 4 digits.
+
+### Loader and modals
+
+- No modal opens on page load.
+- The branded loader appears only when a search or booking step is submitted, is hidden again on `pageshow`, and is hidden whenever a modal opens.
+
+### Motion
+
+- CSS transitions, the scroll reveal (`data-reveal`) and the home hero clip-path effect (`index.js`) are all switched off for `prefers-reduced-motion`.
+
+---
+
+## 6. Connecting APIs later
+
+1. Replace the static sample markup with server-rendered or API-rendered markup that uses **the same classes and data attributes**. The jQuery keeps working because it only reads the DOM.
+2. Search results: render one `<li class="cruise-list-item" data-…>` per cruise. With server-side search, submit the filter form instead of filtering in the browser.
+3. Cruise details: prices are on the cabin cards (`data-price`) and sailings (`data-price-factor`); fare rules are on `#pricing`. The real fare must come from the server.
+4. Passenger details and payment: post the forms to your endpoints after `TC.validateForm` passes. Server-side validation is still required. Use a PCI-DSS compliant payment gateway (hosted fields or redirect) rather than posting raw card data.
+5. Agent session: the header shows a demo agent. Replace it with the signed-in agent from your SSO/agent portal and enforce session timeout and customer-ID rules on the server.
+6. Loosen the dev server's `connect-src 'none'` only for your API origin.
+
+---
+
+## 7. Checks
+
+```bash
+node tools/serve.js 8080                                        # keep running
+node tools/qa/static-audit.js                                   # files per page, no fetch/storage, links resolve, one ready block per JS file
+node --experimental-websocket tools/qa/check-pages.js           # every page at 1920–360px: console errors, network, overflow, images, h1
+node --experimental-websocket tools/qa/srp.js                   # search results behaviour (80 checks)
+node --experimental-websocket tools/qa/site-ui.js               # header, menus, modals, forms, sliders
+node --experimental-websocket tools/qa/booking-journey.js       # home → … → confirmation / failure
+```
+
+The browser checks need a local Chrome or Edge (set `CHROME_PATH` if it is not found).
+
+---
+
+## 8. Known limitations
+
+- **Static demo data:** one sample cruise detail page, one sample booking, a fixed agent and customer ID, and fixed "paid on" dates.
+- **Assumed links:** links to other Thomas Cook products and agent portal pages use assumed `https://www.thomascook.in/…` paths. Confirm them before launch.
+- **Reviews:** confirm with marketing that the "Why Customers Love Thomas Cook" reviews and photos may be used on the cruise site.
+- **Assets:** fonts are TTF as supplied (WOFF2 would be smaller); photos have no high-resolution `srcset` versions yet.
+- **Browsers:** testing used headless Chrome. Check Safari and Firefox on real devices before release.
+- **404 page:** it uses relative paths, so it renders correctly only for unknown URLs at the site root.

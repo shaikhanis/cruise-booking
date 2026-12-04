@@ -1,0 +1,2290 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cancellation Policy | Thomas Cook Cruises</title>
+    <meta name="description" content="Cancellation charges, date changes and refunds for cruise bookings." />
+    <meta name="theme-color" content="#0f4ca4" />
+    <link rel="icon" type="image/png" href="../assets/images/common-img/favicon.png" />
+    <!-- Vendor libraries -->
+    <link rel="stylesheet" href="../assets/library/bootstrap/bootstrap.min.css" />
+    <!-- Site styles: common.css on every page + this page's own file -->
+    <link rel="stylesheet" href="../css/common.css?v=20261204" />
+  </head>
+  <body>
+    <!-- ===== Page loader (shown by common.js only while a booking step is submitted) ===== -->
+    <div class="page-loader" id="page-loader" hidden>
+      <div class="page-loader__mark"><img src="../assets/images/common-img/favicon.png" alt="" width="88" height="88" /></div>
+      <div class="page-loader__wave"></div>
+      <p class="page-loader__text">Setting sail…</p>
+    </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- ===== Header (same markup on every page) ===== -->
+    <div class="header_strip">
+      <div class="container">
+        <div class="row gx-0 justify-content-center">
+          <div class="col-xxxl-9 col-xxl-12">
+            <div class="strip_wrapper">
+              <div class="left_block">
+                <a href="tel:18002099100">
+                  <img src="../assets/images/common-img/phone-call.svg" alt="" />
+                  1800-2099-100
+                </a>
+              </div>
+              <div class="right_block">
+                <a href="contact-us.html">
+                  <img src="../assets/images/common-img/headphones.svg" alt="" />
+                  Contact Us
+                </a>
+                <span class="brdr" aria-hidden="true"></span>
+                <a href="https://www.thomascook.in/store-locator">
+                  <img src="../assets/images/common-img/marker-pin.svg" alt="" />
+                  Stores
+                </a>
+                <span class="brdr" aria-hidden="true"></span>
+
+                <div class="language_switcher">
+                  <a
+                    href="#language-desktop"
+                    class="language_toggle"
+                    role="button"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-controls="language-desktop"
+                    aria-label="Language: English"
+                  >
+                    <img
+                      class="language_toggle__flag"
+                      src="../assets/images/common-img/en-flag.png"
+                      alt=""
+                      width="20"
+                      height="14"
+                    />
+                    English
+                    <img class="arrow" src="../assets/images/common-img/chevron-down-white.svg" alt="" width="14" height="14" />
+                  </a>
+                  <ul class="language_dropdown" id="language-desktop">
+                    <li class="active">
+                      <a href="../index.html" aria-current="true">
+                        <img src="../assets/images/common-img/en-flag.png" alt="" />
+                        English
+                      </a>
+                    </li>
+                    <li>
+                      <span class="language_dropdown__item is-disabled" aria-disabled="true">
+                        <img src="../assets/images/common-img/in-flag.png" alt="" />
+                        Hindi
+                        <small>(coming soon)</small>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <nav class="navbar navbar-expand-md" aria-label="Thomas Cook">
+        <div class="container d-block">
+          <div class="row gx-0 justify-content-center">
+            <div class="col-xxxl-9 col-xxl-12">
+              <div class="nav-wrapper">
+                <div class="nav-top">
+                  <div class="nav_left">
+                    <button
+                      class="menu_btn"
+                      type="button"
+                      aria-label="Open menu"
+                      aria-expanded="false"
+                      aria-controls="mobile-menu"
+                    >
+                      <img src="../assets/images/common-img/menu-btn.svg" alt="" />
+                    </button>
+                    <a class="navbar-brand" href="../index.html">
+                      <img src="../assets/images/common-img/logo.png" alt="Thomas Cook – Cruise home" width="202" height="36" />
+                    </a>
+                  </div>
+                  <div class="nav-right d-flex d-md-none">
+                    <ul class="navbar-nav after_login">
+                      <li>
+                        <a
+                          class="nav-link user_btn"
+                          href="#profile-menu-mobile"
+                          role="button"
+                          aria-haspopup="true"
+                          aria-expanded="false"
+                          aria-controls="profile-menu-mobile"
+                        >
+                          <span class="first_letter">R</span>
+                          <div class="user_info">
+                            <span class="full_name">Rahul Mehta</span>
+                            <div class="agent_logoutTime" title="Session time left">
+                              <img src="../assets/images/common-img/clock.svg" alt="" />
+                              <span class="timer_logout">30:00</span>
+                            </div>
+                          </div>
+                          <img src="../assets/images/common-img/chevron-down.svg" alt="" />
+                        </a>
+                        <ul class="profile_dropdown" id="profile-menu-mobile">
+                          <li class="agent_customer">
+                            Booking for customer ID
+                            <strong data-customer-id>••••4821</strong>
+                          </li>
+                          <li>
+                            <a href="#customerIdModal" data-bs-toggle="modal">
+                              <div class="icon"><img src="../assets/images/common-img/user-02.svg" alt="" /></div>
+                              Change Customer ID
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://www.thomascook.in/agent/on-behalf-bookings">
+                              <div class="icon"><img src="../assets/images/common-img/calendar.svg" alt="" /></div>
+                              My Onbehalf Bookings
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://www.thomascook.in/agent/adhoc-bookings">
+                              <div class="icon"><img src="../assets/images/common-img/bank-note.svg" alt="" /></div>
+                              Adhoc Bookings
+                            </a>
+                          </li>
+
+                          <li>
+                            <a href="#loginModal" class="btn btn_logout" data-bs-toggle="modal">
+                              <div class="icon"><img src="../assets/images/common-img/log-out.svg" alt="" /></div>
+                              Log Out
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="nav-center">
+                  <ul class="navbar-nav">
+                    <li class="nav-item has-dropdown has-megamenu" data-nav-icon="holidays">
+                      <a
+                        class="nav-link"
+                        href="#holidays-menu"
+                        role="button"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="holidays-menu"
+                      >
+                        <span><img src="../assets/images/common-img/holidays-01.svg" alt="" /></span>
+                        <span class="with_arrow">
+                          Holidays
+                          <img src="../assets/images/common-img/chevron-down-primary.svg" alt="" width="16" height="16" />
+                        </span>
+                      </a>
+
+                      <div class="holiday_megaMenu" id="holidays-menu">
+                        <div class="top_header">
+                          <p>Holidays</p>
+                          <button class="btn btn_close" type="button" aria-label="Close holidays menu" data-close-megamenu="">
+                            <img src="../assets/images/common-img/x-close.svg" alt="" width="24" height="24" />
+                          </button>
+                        </div>
+                        <div class="left_block">
+                          <div class="nav nav-pills" role="tablist" aria-orientation="vertical">
+                            <button
+                              class="nav-link active"
+                              id="mega-international-tab"
+                              data-bs-toggle="pill"
+                              data-bs-target="#mega-international"
+                              type="button"
+                              role="tab"
+                              aria-controls="mega-international"
+                              aria-selected="true"
+                            >
+                              International
+                              <img src="../assets/images/common-img/chevron-right.svg" alt="" width="16" height="16" />
+                            </button>
+                            <button
+                              class="nav-link"
+                              id="mega-india-tab"
+                              data-bs-toggle="pill"
+                              data-bs-target="#mega-india"
+                              type="button"
+                              role="tab"
+                              aria-controls="mega-india"
+                              aria-selected="false"
+                            >
+                              India &amp; Around
+                              <img src="../assets/images/common-img/chevron-right.svg" alt="" width="16" height="16" />
+                            </button>
+                          </div>
+                          <a class="btn btn_pathFinder" href="https://www.thomascook.in/pathfinder">
+                            Pathfinder
+                            <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                          </a>
+                        </div>
+                        <div class="right_inr">
+                          <div class="center_block">
+                            <div class="tabsBlck_wrpr">
+                              <div class="tab-content">
+                                <div
+                                  class="tab-pane fade show active"
+                                  id="mega-international"
+                                  role="tabpanel"
+                                  aria-labelledby="mega-international-tab"
+                                >
+                                  <div class="nav nav-tabs" role="tablist">
+                                    <button
+                                      class="nav-link active"
+                                      id="mega-international-destinations-tab"
+                                      data-bs-toggle="tab"
+                                      data-bs-target="#mega-international-destinations"
+                                      type="button"
+                                      role="tab"
+                                      aria-controls="mega-international-destinations"
+                                      aria-selected="true"
+                                    >
+                                      Destinations
+                                    </button>
+                                    <button
+                                      class="nav-link"
+                                      id="mega-international-tourism-tab"
+                                      data-bs-toggle="tab"
+                                      data-bs-target="#mega-international-tourism"
+                                      type="button"
+                                      role="tab"
+                                      aria-controls="mega-international-tourism"
+                                      aria-selected="false"
+                                    >
+                                      Tourism Info
+                                    </button>
+                                  </div>
+                                  <div class="center_tabsContent">
+                                    <div class="tab-content">
+                                      <div
+                                        class="tab-pane fade show active"
+                                        id="mega-international-destinations"
+                                        role="tabpanel"
+                                        aria-labelledby="mega-international-destinations-tab"
+                                      >
+                                        <div class="tabsContent_inr">
+                                          <ul>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/dubai-tour-packages"
+                                              >
+                                                Dubai
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/thailand-tour-packages"
+                                              >
+                                                Thailand
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/bali-tour-packages"
+                                              >
+                                                Bali
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/singapore-tour-packages"
+                                              >
+                                                Singapore
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/malaysia-tour-packages"
+                                              >
+                                                Malaysia
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/vietnam-tour-packages"
+                                              >
+                                                Vietnam
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/australia-tour-packages"
+                                              >
+                                                Australia
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/japan-tour-packages"
+                                              >
+                                                Japan
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                          <ul>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/mauritius-tour-packages"
+                                              >
+                                                Mauritius
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/maldives-tour-packages"
+                                              >
+                                                Maldives
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/turkey-tour-packages"
+                                              >
+                                                Turkey
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/cis-silk-route-series-tour-packages"
+                                              >
+                                                CIS Silk Route Series
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/international-tour-packages/europe-tour-packages"
+                                              >
+                                                Europe
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                        </div>
+                                      </div>
+                                      <div
+                                        class="tab-pane fade"
+                                        id="mega-international-tourism"
+                                        role="tabpanel"
+                                        aria-labelledby="mega-international-tourism-tab"
+                                      >
+                                        <div class="tabsContent_inr">
+                                          <ul>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/dubai">
+                                                Dubai
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/thailand">
+                                                Thailand
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/bali">
+                                                Bali
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/singapore">
+                                                Singapore
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/malaysia">
+                                                Malaysia
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/vietnam">
+                                                Vietnam
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/australia">
+                                                Australia
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/japan">
+                                                Japan
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                          <ul>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/mauritius">
+                                                Mauritius
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/maldives">
+                                                Maldives
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/turkey">
+                                                Turkey
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/cis-silk-route-series">
+                                                CIS Silk Route Series
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/europe">
+                                                Europe
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="tab-pane fade" id="mega-india" role="tabpanel" aria-labelledby="mega-india-tab">
+                                  <div class="nav nav-tabs" role="tablist">
+                                    <button
+                                      class="nav-link active"
+                                      id="mega-india-destinations-tab"
+                                      data-bs-toggle="tab"
+                                      data-bs-target="#mega-india-destinations"
+                                      type="button"
+                                      role="tab"
+                                      aria-controls="mega-india-destinations"
+                                      aria-selected="true"
+                                    >
+                                      Destinations
+                                    </button>
+                                    <button
+                                      class="nav-link"
+                                      id="mega-india-tourism-tab"
+                                      data-bs-toggle="tab"
+                                      data-bs-target="#mega-india-tourism"
+                                      type="button"
+                                      role="tab"
+                                      aria-controls="mega-india-tourism"
+                                      aria-selected="false"
+                                    >
+                                      Tourism Info
+                                    </button>
+                                  </div>
+                                  <div class="center_tabsContent">
+                                    <div class="tab-content">
+                                      <div
+                                        class="tab-pane fade show active"
+                                        id="mega-india-destinations"
+                                        role="tabpanel"
+                                        aria-labelledby="mega-india-destinations-tab"
+                                      >
+                                        <div class="tabsContent_inr">
+                                          <ul>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/himachal-tour-packages"
+                                              >
+                                                Himachal
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/bhutan-tour-packages"
+                                              >
+                                                Bhutan
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/char-dham-tour-packages"
+                                              >
+                                                Char Dham
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/ladakh-tour-packages"
+                                              >
+                                                Ladakh
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/sikkim-tour-packages"
+                                              >
+                                                Sikkim
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages"
+                                              >
+                                                Uttarakhand
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/assam-and-meghalaya-tour-packages"
+                                              >
+                                                Assam and Meghalaya
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/kerala-tour-packages"
+                                              >
+                                                Kerala
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                          <ul>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/nepal-tour-packages"
+                                              >
+                                                Nepal
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/sri-lanka-tour-packages"
+                                              >
+                                                Sri Lanka
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/andaman-tour-packages"
+                                              >
+                                                Andaman
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a
+                                                href="https://www.thomascook.in/holidays/india-tour-packages/cordelia-cruise-tour-packages"
+                                              >
+                                                Cordelia Cruise
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                        </div>
+                                      </div>
+                                      <div
+                                        class="tab-pane fade"
+                                        id="mega-india-tourism"
+                                        role="tabpanel"
+                                        aria-labelledby="mega-india-tourism-tab"
+                                      >
+                                        <div class="tabsContent_inr">
+                                          <ul>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/himachal">
+                                                Himachal
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/bhutan">
+                                                Bhutan
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/char-dham">
+                                                Char Dham
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/ladakh">
+                                                Ladakh
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/sikkim">
+                                                Sikkim
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/uttarakhand">
+                                                Uttarakhand
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/assam-and-meghalaya">
+                                                Assam and Meghalaya
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/kerala">
+                                                Kerala
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                          <ul>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/nepal">
+                                                Nepal
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/sri-lanka">
+                                                Sri Lanka
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/andaman">
+                                                Andaman
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                            <li>
+                                              <a href="https://www.thomascook.in/tourism/cordelia-cruise">
+                                                Cordelia Cruise
+                                                <img
+                                                  src="../assets/images/common-img/arrow-up-right-p.svg"
+                                                  alt=""
+                                                  width="16"
+                                                  height="16"
+                                                />
+                                              </a>
+                                            </li>
+                                          </ul>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="right_block">
+                            <p>Thomas Cook Specials</p>
+                            <ul>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/char-dham-yatra-by-helicopter">
+                                  Char Dham Yatra by Helicopter
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/do-dham-yatra">
+                                  Do Dham Yatra
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/escorted-tours-by-partners">
+                                  Escorted Tours By Partners
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/india-honeymoon-packages">
+                                  India Honeymoon Packages
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/international-honeymoon-packages">
+                                  International Honeymoon Packages
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/india-long-weekend-getaways">
+                                  India Long Weekend Getaways
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/private-journeys">
+                                  Private Journeys
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="https://www.thomascook.in/holidays/wildlife-tour-packages">
+                                  Wildlife Tour Packages
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                              <li>
+                                <a href="search-results.html">
+                                  International Cruise Packages
+                                  <img src="../assets/images/common-img/arrow-up-right-p.svg" alt="" width="16" height="16" />
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+
+                    <li class="nav-item" data-nav-icon="forex">
+                      <a class="nav-link" href="https://www.thomascook.in/foreign-exchange">
+                        <span><img src="../assets/images/common-img/forex-01.svg" alt="" /></span>
+                        Forex
+                      </a>
+                    </li>
+
+                    <li class="nav-item" data-nav-icon="flight">
+                      <a class="nav-link" href="https://www.thomascook.in/flights">
+                        <span><img src="../assets/images/common-img/flight-01.svg" alt="" /></span>
+                        Flights
+                      </a>
+                    </li>
+
+                    <li class="nav-item" data-nav-icon="hotel">
+                      <a class="nav-link" href="https://www.thomascook.in/hotels">
+                        <span><img src="../assets/images/common-img/hotel-01.svg" alt="" /></span>
+                        Hotels
+                      </a>
+                    </li>
+                    <li class="nav-item has-dropdown is-current" data-nav-icon="cruise">
+                      <a
+                        class="nav-link"
+                        href="../index.html"
+                        aria-current="true"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="cruise-menu"
+                      >
+                        <span><img src="../assets/images/common-img/cruise-02.svg" alt="" /></span>
+                        <span class="with_arrow">
+                          Cruise
+                          <img src="../assets/images/common-img/chevron-down-primary.svg" alt="" width="16" height="16" />
+                        </span>
+                      </a>
+
+                      <ul class="sub-menu submenu-list cruise-menu" id="cruise-menu">
+                        <li>
+                          <a class="dropdown-item" href="search-results.html"><span>Find a Cruise</span></a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="destinations.html" data-nested-toggle="" aria-expanded="false">
+                            <span>Destinations</span>
+                            <img src="../assets/images/common-img/chevron-right-primary.svg" alt="" />
+                          </a>
+                          <ul class="submenu-list nested-dropdown">
+                            <li><a class="dropdown-item" href="search-results.html?destination=caribbean">Caribbean</a></li>
+                            <li><a class="dropdown-item" href="destination-details.html">Mediterranean</a></li>
+                            <li><a class="dropdown-item" href="search-results.html?destination=alaska">Alaska</a></li>
+                            <li>
+                              <a class="dropdown-item" href="search-results.html?destination=norwegian-fjords">
+                                Norwegian Fjords
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item" href="search-results.html?destination=southeast-asia">Southeast Asia</a>
+                            </li>
+                            <li><a class="dropdown-item" href="search-results.html?destination=arabian-gulf">Arabian Gulf</a></li>
+                            <li>
+                              <a class="dropdown-item" href="search-results.html?destination=australia-new-zealand">
+                                Australia &amp; New Zealand
+                              </a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item" href="search-results.html?destination=indian-coast">
+                                Indian Coast &amp; Sri Lanka
+                              </a>
+                            </li>
+                            <li><a class="dropdown-item cruise-menu__all" href="destinations.html">All destinations</a></li>
+                          </ul>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="cruise-lines.html" data-nested-toggle="" aria-expanded="false">
+                            <span>Cruise Lines &amp; Ships</span>
+                            <img src="../assets/images/common-img/chevron-right-primary.svg" alt="" />
+                          </a>
+                          <ul class="submenu-list nested-dropdown">
+                            <li>
+                              <a class="dropdown-item" href="cruise-lines.html#line-azure-horizon">Azure Horizon Cruises</a>
+                            </li>
+                            <li><a class="dropdown-item" href="cruise-lines.html#line-grand-meridian">Grand Meridian Line</a></li>
+                            <li><a class="dropdown-item" href="cruise-lines.html#line-lumina-seaways">Lumina Seaways</a></li>
+                            <li>
+                              <a class="dropdown-item" href="cruise-lines.html#line-nordic-star">Nordic Star Expeditions</a>
+                            </li>
+                            <li><a class="dropdown-item" href="cruise-lines.html#line-coral-crown">Coral Crown Cruises</a></li>
+                            <li><a class="dropdown-item" href="cruise-lines.html#line-pearl-orient">Pearl Orient Cruises</a></li>
+                            <li><a class="dropdown-item cruise-menu__all" href="cruise-lines.html">All cruise lines</a></li>
+                          </ul>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="../index.html#deals">
+                            <span>
+                              Cruise Deals
+                              <span>Save 25%</span>
+                            </span>
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="faq.html"><span>Cruise FAQs</span></a>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li class="nav-item" data-nav-icon="eurail">
+                      <a class="nav-link" href="https://www.thomascook.in/eurail">
+                        <span><img src="../assets/images/common-img/eurail-01.svg" alt="" /></span>
+                        Eurail
+                      </a>
+                    </li>
+                    <li class="nav-item has-dropdown" data-nav-icon="more">
+                      <a
+                        class="nav-link"
+                        href="#more-menu"
+                        role="button"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="more-menu"
+                      >
+                        <span><img src="../assets/images/common-img/more-01.svg" alt="" /></span>
+                        More
+                      </a>
+
+                      <ul class="sub-menu submenu-list" id="more-menu">
+                        <li>
+                          <a class="dropdown-item" href="https://www.thomascook.in/gift-card"><span>Gift cards</span></a>
+                        </li>
+                        <li>
+                          <a
+                            class="dropdown-item"
+                            href="https://www.thomascook.in/offers"
+                            data-nested-toggle=""
+                            aria-expanded="false"
+                          >
+                            <span>Offers</span>
+                            <img src="../assets/images/common-img/chevron-right-primary.svg" alt="" />
+                          </a>
+                          <ul class="submenu-list nested-dropdown">
+                            <li>
+                              <a class="dropdown-item" href="https://www.thomascook.in/offers/holidays-offers">Holidays Offers</a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item" href="https://www.thomascook.in/offers/forex-offers">Forex Offers</a>
+                            </li>
+                            <li>
+                              <a class="dropdown-item" href="https://www.thomascook.in/offers/flights-and-hotels-offers">
+                                Flights &amp; Hotels Offers
+                              </a>
+                            </li>
+                            <li><a class="dropdown-item" href="https://www.thomascook.in/offers/bank-offers">Bank Offers</a></li>
+                          </ul>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="https://www.thomascook.in/loyalty-points">
+                            <span>
+                              Loyalty Points
+                              <span>New</span>
+                            </span>
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="https://www.thomascook.in/mice"><span>MICE</span></a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="https://www.thomascook.in/travel-insurance"><span>Insurance</span></a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="https://www.thomascook.in/careers"><span>Careers</span></a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div class="nav-right d-none d-md-block">
+                  <ul class="navbar-nav after_login">
+                    <li>
+                      <a
+                        class="nav-link user_btn"
+                        href="#profile-menu-desktop"
+                        role="button"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profile-menu-desktop"
+                      >
+                        <span class="first_letter">R</span>
+                        <div class="user_info">
+                          <span class="full_name">Rahul Mehta</span>
+                          <div class="agent_logoutTime" title="Session time left">
+                            <img src="../assets/images/common-img/clock.svg" alt="" />
+                            <span class="timer_logout">30:00</span>
+                          </div>
+                        </div>
+                        <img src="../assets/images/common-img/chevron-down.svg" alt="" />
+                      </a>
+                      <ul class="profile_dropdown" id="profile-menu-desktop">
+                        <li class="agent_customer">
+                          Booking for customer ID
+                          <strong data-customer-id>••••4821</strong>
+                        </li>
+                        <li>
+                          <a href="#customerIdModal" data-bs-toggle="modal">
+                            <div class="icon"><img src="../assets/images/common-img/user-02.svg" alt="" /></div>
+                            Change Customer ID
+                          </a>
+                        </li>
+                        <li>
+                          <a href="https://www.thomascook.in/agent/on-behalf-bookings">
+                            <div class="icon"><img src="../assets/images/common-img/calendar.svg" alt="" /></div>
+                            My Onbehalf Bookings
+                          </a>
+                        </li>
+                        <li>
+                          <a href="https://www.thomascook.in/agent/adhoc-bookings">
+                            <div class="icon"><img src="../assets/images/common-img/bank-note.svg" alt="" /></div>
+                            Adhoc Bookings
+                          </a>
+                        </li>
+
+                        <li>
+                          <a href="#loginModal" class="btn btn_logout" data-bs-toggle="modal">
+                            <div class="icon"><img src="../assets/images/common-img/log-out.svg" alt="" /></div>
+                            Log Out
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="mobile_menu d-md-none" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="menu_container">
+        <div class="top_block">
+          <div class="user_block">
+            <div class="user_icon user_icon--initial" aria-hidden="true">R</div>
+            <div class="user_info">
+              <p>Rahul Mehta</p>
+              <span>
+                Agent · Customer ID
+                <span data-customer-id>••••4821</span>
+              </span>
+            </div>
+          </div>
+          <ul class="menu_list">
+            <li>
+              <a href="search-results.html">
+                <div class="icon"><img src="../assets/images/common-img/cruise-01.svg" alt="" /></div>
+                <div class="text">
+                  <p>Find a Cruise</p>
+                  <span>Search all sailings</span>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="destinations.html">
+                <div class="icon"><img src="../assets/images/common-img/globe-02.svg" alt="" /></div>
+                <p>Destinations</p>
+              </a>
+            </li>
+
+            <li>
+              <a href="cruise-lines.html">
+                <div class="icon"><img src="../assets/images/common-img/holidays-01.svg" alt="" /></div>
+                <p>Cruise Lines &amp; Ships</p>
+              </a>
+            </li>
+
+            <li>
+              <a href="../index.html#deals">
+                <div class="icon"><img src="../assets/images/common-img/heart.svg" alt="" /></div>
+                <p>Cruise Deals</p>
+              </a>
+            </li>
+
+            <li>
+              <a href="contact-us.html">
+                <div class="icon"><img src="../assets/images/common-img/headphones-01.svg" alt="" /></div>
+                <p>Contact Us</p>
+              </a>
+            </li>
+
+            <li>
+              <a href="faq.html">
+                <div class="icon"><img src="../assets/images/common-img/edit-01.svg" alt="" /></div>
+                <p>FAQs</p>
+              </a>
+            </li>
+
+            <li>
+              <a href="privacy-policy.html">
+                <div class="icon"><img src="../assets/images/common-img/shield-tick.svg" alt="" /></div>
+                <p>Privacy Policy</p>
+              </a>
+            </li>
+
+            <li>
+              <a href="terms-and-conditions.html">
+                <div class="icon"><img src="../assets/images/common-img/file-shield-02.svg" alt="" /></div>
+                <p>Terms of Service</p>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="bottom_block">
+          <ul>
+            <li>
+              <a class="mobile_menu__row" href="#customerIdModal" data-bs-toggle="modal">
+                <span class="left_blk">
+                  <img src="../assets/images/common-img/customer-care-m.svg" alt="" />
+                  <p>Change Customer ID</p>
+                </span>
+                <span class="arrow"><img src="../assets/images/common-img/chevron-right.svg" alt="" /></span>
+              </a>
+            </li>
+            <li>
+              <a class="mobile_menu__row" href="https://www.thomascook.in/store-locator">
+                <span class="left_blk">
+                  <img src="../assets/images/common-img/location-m.svg" alt="" />
+                  <p>Find Nearest Stores</p>
+                </span>
+                <span class="arrow"><img src="../assets/images/common-img/chevron-right.svg" alt="" /></span>
+              </a>
+            </li>
+          </ul>
+          <div class="need_help">
+            <a class="btn" href="tel:18002099100">
+              <div class="icon"><img src="../assets/images/common-img/phone.svg" alt="" /></div>
+              <div class="end_blk">
+                <span>Need Help?</span>
+                <h5>1800-2099-100</h5>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn_close" type="button" aria-label="Close menu">
+        <img src="../assets/images/common-img/x.svg" alt="" />
+      </button>
+    </div>
+    <!-- ===== Main content ===== -->
+    <main id="main-content">
+      <section class="page-hero page-hero--compact" aria-labelledby="page-title">
+        <img
+          class="page-hero__image"
+          src="../assets/images/hero/banner-legal.svg"
+          alt=""
+          width="1920"
+          height="480"
+          fetchpriority="high"
+        />
+        <div class="container page-hero__content">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../index.html">Home</a></li>
+              <li><span aria-current="page">Cancellation policy</span></li>
+            </ol>
+          </nav>
+          <h1 id="page-title">Cancellation policy</h1>
+          <p>Cancellation charges, date changes and refunds for cruise bookings.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container policy-layout">
+          <nav class="policy-toc" aria-labelledby="toc-title">
+            <h2 class="policy-toc__title" id="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#charges">Cancellation charges</a></li>
+              <li><a href="#date-changes">Date and name changes</a></li>
+              <li><a href="#how-to-cancel">How to cancel</a></li>
+              <li><a href="#refunds">Refunds</a></li>
+              <li><a href="#cruise-line">Cancellations by the cruise line</a></li>
+            </ol>
+          </nav>
+
+          <article class="prose">
+            <p class="alert alert--warning">
+              Template content for this demo website. Charges must be confirmed against each cruise line's contract before launch.
+            </p>
+
+            <h2 id="charges">1. Cancellation charges</h2>
+            <p>
+              Charges are a percentage of the cruise fare and depend on how many days before sailing we receive your cancellation.
+              Port charges and GST on the cancelled amount are refunded in full.
+            </p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Cancellation charges">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Days before sailing</th>
+                    <th scope="col">Charge</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>More than 90 days</td>
+                    <td>10% of the cruise fare</td>
+                  </tr>
+                  <tr>
+                    <td>89 – 60 days</td>
+                    <td>25% of the cruise fare</td>
+                  </tr>
+                  <tr>
+                    <td>59 – 30 days</td>
+                    <td>50% of the cruise fare</td>
+                  </tr>
+                  <tr>
+                    <td>Less than 30 days, or no-show</td>
+                    <td>100% of the cruise fare</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="date-changes">2. Date and name changes</h2>
+            <ul>
+              <li>Date changes are free up to 90 days before sailing, subject to availability and any fare difference.</li>
+              <li>Name corrections are free. Replacing a guest costs ₹2,500 per change, up to 60 days before sailing.</li>
+            </ul>
+
+            <h2 id="how-to-cancel">3. How to cancel</h2>
+            <p>
+              Call us or use the
+              <a href="contact-us.html">contact form</a>
+              with your booking reference. The date we receive your request is used to calculate the charge.
+            </p>
+
+            <h2 id="refunds">4. Refunds</h2>
+            <p>
+              Refunds go back to the original payment method within 7–10 working days after the cruise line confirms the
+              cancellation.
+            </p>
+
+            <h2 id="cruise-line">5. Cancellations by the cruise line</h2>
+            <p>
+              If the cruise line cancels your sailing, you can choose a full refund or move to another sailing. Any extra
+              compensation is set by the cruise line's own conditions.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <!-- ===== Newsletter + footer (same markup on every page) ===== -->
+    <div class="newsletter_section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xxxl-11">
+            <div class="newsletter_card">
+              <h3>Stay in the Loop!</h3>
+              <p>Be the first to know about exclusive cruise deals, new sailings and special offers!</p>
+              <form class="input_form" id="newsletter-form" novalidate="">
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="newsletter-email"
+                  placeholder="Enter your email"
+                  autocomplete="email"
+                  maxlength="100"
+                />
+                <span><button type="submit" class="btn">Subscribe</button></span>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="container">
+        <div class="ftr_wrapper">
+          <div class="ftr_top">
+            <ul class="nav nav-tabs d-none d-md-flex" role="tablist" aria-label="Footer links">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="footer-about-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#footer-about"
+                  type="button"
+                  role="tab"
+                  aria-controls="footer-about"
+                  aria-selected="true"
+                >
+                  About Thomas Cook India
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="footer-cruise-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#footer-cruise"
+                  type="button"
+                  role="tab"
+                  aria-controls="footer-cruise"
+                  aria-selected="false"
+                >
+                  Cruise
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="footer-destinations-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#footer-destinations"
+                  type="button"
+                  role="tab"
+                  aria-controls="footer-destinations"
+                  aria-selected="false"
+                >
+                  Cruise Destinations
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="footer-lines-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#footer-lines"
+                  type="button"
+                  role="tab"
+                  aria-controls="footer-lines"
+                  aria-selected="false"
+                >
+                  Cruise Lines
+                </button>
+              </li>
+            </ul>
+            <div class="ftr_certificate">
+              <span>Certified by PCI DSS:</span>
+              <div class="img_blck">
+                <img src="../assets/images/common-img/certificate.png" alt="PCI DSS certificate" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <div class="footer_content d-none d-md-block">
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="footer-about" role="tabpanel" aria-labelledby="footer-about-tab">
+                <div class="row">
+                  <div class="col-lg-2 col-md-4">
+                    <h6>About the Site</h6>
+                    <ul>
+                      <li><a href="about-us.html">About Us</a></li>
+                      <li><a href="contact-us.html">Contact Us</a></li>
+                      <li><a href="https://www.thomascook.in/store-locator">Store / Branch Locator</a></li>
+                      <li><a href="terms-and-conditions.html">Terms of Use</a></li>
+                      <li><a href="https://www.thomascook.in/disclaimer">Disclaimer</a></li>
+                      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                      <li><a href="https://www.thomascook.in/careers">Careers</a></li>
+                      <li><a href="https://www.thomascook.in/travel-business-associate">Become Travel Business Associate</a></li>
+                      <li><a href="https://www.thomascook.in/news">Thomas Cook News</a></li>
+                      <li><a href="https://www.thomascook.in/stock-exchange-intimation">Stock Exchange Intimation</a></li>
+                      <li><a href="https://www.thomascook.in/cookie-policy">Cookie Policy</a></li>
+                      <li><a href="https://www.thomascook.in/investor-relations">Investor Relations</a></li>
+                      <li><a href="https://www.thomascook.in/travel-and-tourism-training">Travel &amp; Tourism Training</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-2 col-md-4">
+                    <h6>Products &amp; Services</h6>
+                    <ul>
+                      <li><a href="https://www.thomascook.in/corporate-travel">Corporate travel</a></li>
+                      <li><a href="https://www.thomascook.in/holidays/honeymoon-packages">Honeymoon Packages</a></li>
+                      <li><a href="https://www.thomascook.in/holiday-savings-account">Holiday Savings Account</a></li>
+                      <li><a href="https://www.thomascook.in/foreign-exchange">Foreign Exchange (FOREX)</a></li>
+                      <li><a href="https://www.thomascook.in/visa">Visa</a></li>
+                      <li>
+                        <a href="https://www.thomascook.in/mice">Meetings, Incentives, Conferences &amp; Exhibitions (MICE)</a>
+                      </li>
+                      <li><a href="https://www.thomascook.in/gift-card">Gift Cards</a></li>
+                      <li><a href="https://www.thomascook.in/travel-insurance">Travel Insurance</a></li>
+                      <li><a href="https://www.thomascook.in/flights">Flights</a></li>
+                      <li><a href="https://www.thomascook.in/hotels">Hotels</a></li>
+                      <li><a href="https://www.thomascook.in/blog">Travel Blog</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-2 col-md-4">
+                    <h6>Quick Links</h6>
+                    <ul>
+                      <li><a href="https://www.thomascook.in/e-brochure">Travel e-brochure</a></li>
+                      <li><a href="#loginModal" data-open-login="agent">Staff / Agent Login</a></li>
+                      <li><a href="https://www.thomascook.in/offers">Offers</a></li>
+                      <li><a href="https://www.thomascook.in/holiday-app">Holiday App</a></li>
+                      <li><a href="https://www.thomascook.in/forex-app">Forex App</a></li>
+                      <li>
+                        <a href="https://www.thomascook.in/transfer-money-from-india-to-usa">Transfer Money from India to USA</a>
+                      </li>
+                      <li>
+                        <a href="https://www.thomascook.in/transfer-money-from-india-to-uk">Transfer Money from India to UK</a>
+                      </li>
+                      <li>
+                        <a href="https://www.thomascook.in/transfer-money-from-india-to-canada">
+                          Transfer Money from India to Canada
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://www.thomascook.in/transfer-money-from-india-to-australia">
+                          Transfer Money from India to Australia
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-2 col-md-4">
+                    <h6>Sitemaps</h6>
+                    <ul>
+                      <li><a href="https://www.thomascook.in/sitemap">Sitemap</a></li>
+                      <li><a href="https://www.thomascook.in/visa/sitemap">Visa Sitemap</a></li>
+                      <li><a href="https://www.thomascook.in/foreign-exchange/sitemap">Forex Sitemap</a></li>
+                      <li>
+                        <a href="https://www.thomascook.in/holidays/domestic-packages-from-city">Domestic Packages from City</a>
+                      </li>
+                      <li>
+                        <a href="https://www.thomascook.in/holidays/international-packages-from-city">
+                          International Packages from City
+                        </a>
+                      </li>
+                      <li><a href="https://www.thomascook.in/flights/domestic-sitemap">Domestic Flights Sitemap</a></li>
+                      <li><a href="https://www.thomascook.in/flights/international-sitemap">International Flights Sitemap</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-2 col-md-4">
+                    <h6>Trending Holiday Theme</h6>
+                    <ul>
+                      <li><a href="search-results.html">Cruise Packages</a></li>
+                      <li>
+                        <a href="https://www.thomascook.in/holidays/experiential-travel-packages">Experiential Travel Packages</a>
+                      </li>
+                      <li><a href="https://www.thomascook.in/holidays/youth-special-packages">Youth Special Packages</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-2 col-md-4">
+                    <h6>Travel Guidelines And Assured Travel</h6>
+                    <ul>
+                      <li><a href="https://www.thomascook.in/assured-safe-travel">Assured Safe Travel Program</a></li>
+                      <li><a href="https://www.thomascook.in/covid-19-certification">COVID 19 Certification</a></li>
+                      <li>
+                        <a href="https://www.thomascook.in/international-travel-guidelines">International Travel Guideline</a>
+                      </li>
+                      <li><a href="https://www.thomascook.in/india-travel-guidelines">India Travel guidelines</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="footer-cruise" role="tabpanel" aria-labelledby="footer-cruise-tab">
+                <div class="row">
+                  <div class="col-lg-3 col-md-4">
+                    <h6>Plan Your Cruise</h6>
+                    <ul>
+                      <li><a href="search-results.html">Find a Cruise</a></li>
+                      <li><a href="destinations.html">Cruise Destinations</a></li>
+                      <li><a href="cruise-lines.html">Cruise Lines &amp; Ships</a></li>
+                      <li><a href="../index.html#deals">Cruise Deals</a></li>
+                      <li><a href="faq.html">Cruise FAQs</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-3 col-md-4">
+                    <h6>Cruises from India</h6>
+                    <ul>
+                      <li><a href="search-results.html?port=mumbai">Cruises from Mumbai</a></li>
+                      <li><a href="search-results.html?port=chennai">Cruises from Chennai</a></li>
+                      <li><a href="search-results.html?duration=1-4">Short Getaways (1–4 nights)</a></li>
+                      <li><a href="search-results.html?line=coral-crown">Family Cruises</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-3 col-md-4">
+                    <h6>Booking Help</h6>
+                    <ul>
+                      <li><a href="contact-us.html">Contact Us</a></li>
+                      <li><a href="cancellation-policy.html">Cancellation Policy</a></li>
+                      <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="footer-destinations" role="tabpanel" aria-labelledby="footer-destinations-tab">
+                <div class="row">
+                  <div class="col-lg-3 col-md-4">
+                    <h6>Popular Regions</h6>
+                    <ul>
+                      <li><a href="search-results.html?destination=caribbean">Caribbean Cruises</a></li>
+                      <li><a href="destination-details.html">Mediterranean Cruises</a></li>
+                      <li><a href="search-results.html?destination=alaska">Alaska Cruises</a></li>
+                      <li><a href="search-results.html?destination=norwegian-fjords">Norwegian Fjords Cruises</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-3 col-md-4">
+                    <h6>More Regions</h6>
+                    <ul>
+                      <li><a href="search-results.html?destination=southeast-asia">Southeast Asia Cruises</a></li>
+                      <li><a href="search-results.html?destination=arabian-gulf">Arabian Gulf Cruises</a></li>
+                      <li>
+                        <a href="search-results.html?destination=australia-new-zealand">Australia &amp; New Zealand Cruises</a>
+                      </li>
+                      <li><a href="search-results.html?destination=indian-coast">Indian Coast &amp; Sri Lanka Cruises</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="footer-lines" role="tabpanel" aria-labelledby="footer-lines-tab">
+                <div class="row">
+                  <div class="col-lg-3 col-md-4">
+                    <h6>Our Partner Cruise Lines</h6>
+                    <ul>
+                      <li><a href="cruise-lines.html#line-azure-horizon">Azure Horizon Cruises</a></li>
+                      <li><a href="cruise-lines.html#line-grand-meridian">Grand Meridian Line</a></li>
+                      <li><a href="cruise-lines.html#line-lumina-seaways">Lumina Seaways</a></li>
+                      <li><a href="cruise-lines.html#line-nordic-star">Nordic Star Expeditions</a></li>
+                      <li><a href="cruise-lines.html#line-coral-crown">Coral Crown Cruises</a></li>
+                      <li><a href="cruise-lines.html#line-pearl-orient">Pearl Orient Cruises</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-lg-3 col-md-4">
+                    <h6>Cruise Styles</h6>
+                    <ul>
+                      <li><a href="search-results.html?line=grand-meridian">Luxury Cruises</a></li>
+                      <li><a href="search-results.html?line=nordic-star">Expedition Cruises</a></li>
+                      <li><a href="search-results.html?line=coral-crown">Family Cruises</a></li>
+                      <li><a href="search-results.html?duration=11-plus">Long Voyages (11+ nights)</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footer_accordian d-block d-md-none">
+            <div class="accordion" id="footer-accordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="footer-heading-0">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#footer-collapse-0"
+                    aria-expanded="false"
+                    aria-controls="footer-collapse-0"
+                  >
+                    About Thomas Cook India
+                  </button>
+                </h2>
+                <div
+                  id="footer-collapse-0"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="footer-heading-0"
+                  data-bs-parent="#footer-accordion"
+                >
+                  <div class="accordion-body">
+                    <div class="row">
+                      <div class="col-lg-2 col-md-4">
+                        <h6>About the Site</h6>
+                        <ul>
+                          <li><a href="about-us.html">About Us</a></li>
+                          <li><a href="contact-us.html">Contact Us</a></li>
+                          <li><a href="https://www.thomascook.in/store-locator">Store / Branch Locator</a></li>
+                          <li><a href="terms-and-conditions.html">Terms of Use</a></li>
+                          <li><a href="https://www.thomascook.in/disclaimer">Disclaimer</a></li>
+                          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                          <li><a href="https://www.thomascook.in/careers">Careers</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/travel-business-associate">Become Travel Business Associate</a>
+                          </li>
+                          <li><a href="https://www.thomascook.in/news">Thomas Cook News</a></li>
+                          <li><a href="https://www.thomascook.in/stock-exchange-intimation">Stock Exchange Intimation</a></li>
+                          <li><a href="https://www.thomascook.in/cookie-policy">Cookie Policy</a></li>
+                          <li><a href="https://www.thomascook.in/investor-relations">Investor Relations</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/travel-and-tourism-training">Travel &amp; Tourism Training</a>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-2 col-md-4">
+                        <h6>Products &amp; Services</h6>
+                        <ul>
+                          <li><a href="https://www.thomascook.in/corporate-travel">Corporate travel</a></li>
+                          <li><a href="https://www.thomascook.in/holidays/honeymoon-packages">Honeymoon Packages</a></li>
+                          <li><a href="https://www.thomascook.in/holiday-savings-account">Holiday Savings Account</a></li>
+                          <li><a href="https://www.thomascook.in/foreign-exchange">Foreign Exchange (FOREX)</a></li>
+                          <li><a href="https://www.thomascook.in/visa">Visa</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/mice">
+                              Meetings, Incentives, Conferences &amp; Exhibitions (MICE)
+                            </a>
+                          </li>
+                          <li><a href="https://www.thomascook.in/gift-card">Gift Cards</a></li>
+                          <li><a href="https://www.thomascook.in/travel-insurance">Travel Insurance</a></li>
+                          <li><a href="https://www.thomascook.in/flights">Flights</a></li>
+                          <li><a href="https://www.thomascook.in/hotels">Hotels</a></li>
+                          <li><a href="https://www.thomascook.in/blog">Travel Blog</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-2 col-md-4">
+                        <h6>Quick Links</h6>
+                        <ul>
+                          <li><a href="https://www.thomascook.in/e-brochure">Travel e-brochure</a></li>
+                          <li><a href="#loginModal" data-open-login="agent">Staff / Agent Login</a></li>
+                          <li><a href="https://www.thomascook.in/offers">Offers</a></li>
+                          <li><a href="https://www.thomascook.in/holiday-app">Holiday App</a></li>
+                          <li><a href="https://www.thomascook.in/forex-app">Forex App</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/transfer-money-from-india-to-usa">
+                              Transfer Money from India to USA
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://www.thomascook.in/transfer-money-from-india-to-uk">
+                              Transfer Money from India to UK
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://www.thomascook.in/transfer-money-from-india-to-canada">
+                              Transfer Money from India to Canada
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://www.thomascook.in/transfer-money-from-india-to-australia">
+                              Transfer Money from India to Australia
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-2 col-md-4">
+                        <h6>Sitemaps</h6>
+                        <ul>
+                          <li><a href="https://www.thomascook.in/sitemap">Sitemap</a></li>
+                          <li><a href="https://www.thomascook.in/visa/sitemap">Visa Sitemap</a></li>
+                          <li><a href="https://www.thomascook.in/foreign-exchange/sitemap">Forex Sitemap</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/holidays/domestic-packages-from-city">
+                              Domestic Packages from City
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://www.thomascook.in/holidays/international-packages-from-city">
+                              International Packages from City
+                            </a>
+                          </li>
+                          <li><a href="https://www.thomascook.in/flights/domestic-sitemap">Domestic Flights Sitemap</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/flights/international-sitemap">International Flights Sitemap</a>
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-2 col-md-4">
+                        <h6>Trending Holiday Theme</h6>
+                        <ul>
+                          <li><a href="search-results.html">Cruise Packages</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/holidays/experiential-travel-packages">
+                              Experiential Travel Packages
+                            </a>
+                          </li>
+                          <li><a href="https://www.thomascook.in/holidays/youth-special-packages">Youth Special Packages</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-2 col-md-4">
+                        <h6>Travel Guidelines And Assured Travel</h6>
+                        <ul>
+                          <li><a href="https://www.thomascook.in/assured-safe-travel">Assured Safe Travel Program</a></li>
+                          <li><a href="https://www.thomascook.in/covid-19-certification">COVID 19 Certification</a></li>
+                          <li>
+                            <a href="https://www.thomascook.in/international-travel-guidelines">International Travel Guideline</a>
+                          </li>
+                          <li><a href="https://www.thomascook.in/india-travel-guidelines">India Travel guidelines</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="footer-heading-1">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#footer-collapse-1"
+                    aria-expanded="false"
+                    aria-controls="footer-collapse-1"
+                  >
+                    Cruise
+                  </button>
+                </h2>
+                <div
+                  id="footer-collapse-1"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="footer-heading-1"
+                  data-bs-parent="#footer-accordion"
+                >
+                  <div class="accordion-body">
+                    <div class="row">
+                      <div class="col-lg-3 col-md-4">
+                        <h6>Plan Your Cruise</h6>
+                        <ul>
+                          <li><a href="search-results.html">Find a Cruise</a></li>
+                          <li><a href="destinations.html">Cruise Destinations</a></li>
+                          <li><a href="cruise-lines.html">Cruise Lines &amp; Ships</a></li>
+                          <li><a href="../index.html#deals">Cruise Deals</a></li>
+                          <li><a href="faq.html">Cruise FAQs</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-3 col-md-4">
+                        <h6>Cruises from India</h6>
+                        <ul>
+                          <li><a href="search-results.html?port=mumbai">Cruises from Mumbai</a></li>
+                          <li><a href="search-results.html?port=chennai">Cruises from Chennai</a></li>
+                          <li><a href="search-results.html?duration=1-4">Short Getaways (1–4 nights)</a></li>
+                          <li><a href="search-results.html?line=coral-crown">Family Cruises</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-3 col-md-4">
+                        <h6>Booking Help</h6>
+                        <ul>
+                          <li><a href="contact-us.html">Contact Us</a></li>
+                          <li><a href="cancellation-policy.html">Cancellation Policy</a></li>
+                          <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="footer-heading-2">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#footer-collapse-2"
+                    aria-expanded="false"
+                    aria-controls="footer-collapse-2"
+                  >
+                    Cruise Destinations
+                  </button>
+                </h2>
+                <div
+                  id="footer-collapse-2"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="footer-heading-2"
+                  data-bs-parent="#footer-accordion"
+                >
+                  <div class="accordion-body">
+                    <div class="row">
+                      <div class="col-lg-3 col-md-4">
+                        <h6>Popular Regions</h6>
+                        <ul>
+                          <li><a href="search-results.html?destination=caribbean">Caribbean Cruises</a></li>
+                          <li><a href="destination-details.html">Mediterranean Cruises</a></li>
+                          <li><a href="search-results.html?destination=alaska">Alaska Cruises</a></li>
+                          <li><a href="search-results.html?destination=norwegian-fjords">Norwegian Fjords Cruises</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-3 col-md-4">
+                        <h6>More Regions</h6>
+                        <ul>
+                          <li><a href="search-results.html?destination=southeast-asia">Southeast Asia Cruises</a></li>
+                          <li><a href="search-results.html?destination=arabian-gulf">Arabian Gulf Cruises</a></li>
+                          <li>
+                            <a href="search-results.html?destination=australia-new-zealand">
+                              Australia &amp; New Zealand Cruises
+                            </a>
+                          </li>
+                          <li><a href="search-results.html?destination=indian-coast">Indian Coast &amp; Sri Lanka Cruises</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="footer-heading-3">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#footer-collapse-3"
+                    aria-expanded="false"
+                    aria-controls="footer-collapse-3"
+                  >
+                    Cruise Lines
+                  </button>
+                </h2>
+                <div
+                  id="footer-collapse-3"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="footer-heading-3"
+                  data-bs-parent="#footer-accordion"
+                >
+                  <div class="accordion-body">
+                    <div class="row">
+                      <div class="col-lg-3 col-md-4">
+                        <h6>Our Partner Cruise Lines</h6>
+                        <ul>
+                          <li><a href="cruise-lines.html#line-azure-horizon">Azure Horizon Cruises</a></li>
+                          <li><a href="cruise-lines.html#line-grand-meridian">Grand Meridian Line</a></li>
+                          <li><a href="cruise-lines.html#line-lumina-seaways">Lumina Seaways</a></li>
+                          <li><a href="cruise-lines.html#line-nordic-star">Nordic Star Expeditions</a></li>
+                          <li><a href="cruise-lines.html#line-coral-crown">Coral Crown Cruises</a></li>
+                          <li><a href="cruise-lines.html#line-pearl-orient">Pearl Orient Cruises</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-3 col-md-4">
+                        <h6>Cruise Styles</h6>
+                        <ul>
+                          <li><a href="search-results.html?line=grand-meridian">Luxury Cruises</a></li>
+                          <li><a href="search-results.html?line=nordic-star">Expedition Cruises</a></li>
+                          <li><a href="search-results.html?line=coral-crown">Family Cruises</a></li>
+                          <li><a href="search-results.html?duration=11-plus">Long Voyages (11+ nights)</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ftr_bottom">
+            <p>© 2026 Thomas Cook (India) Limited. All rights reserved.</p>
+            <p>Demo website – cruises, prices, availability and bookings shown are sample data.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div class="fixed_btn" hidden="">
+      <div class="chat-widget">
+        <div class="options" id="chat-options">
+          <a class="option" href="tel:18002099100">
+            <span class="btn icon"><img src="../assets/images/common-img/audio-call.svg" alt="" loading="lazy" /></span>
+            <span>Talk to an Expert</span>
+          </a>
+
+          <a class="option" href="contact-us.html#enquiry">
+            <span class="btn icon"><img src="../assets/images/common-img/call-back.svg" alt="" loading="lazy" /></span>
+            <span>Request a Call Back</span>
+          </a>
+
+          <a class="option" href="https://www.thomascook.in/store-locator">
+            <span class="btn icon"><img src="../assets/images/common-img/video-chat.svg" alt="" loading="lazy" /></span>
+            <span>Visit a Store</span>
+          </a>
+
+          <a class="option" href="faq.html">
+            <span class="btn icon"><img src="../assets/images/common-img/ai-icon.svg" alt="" loading="lazy" /></span>
+            <span>Browse Cruise FAQs</span>
+          </a>
+        </div>
+        <button class="toggle-btn" type="button" aria-label="Contact options" aria-expanded="false" aria-controls="chat-options">
+          <img src="../assets/images/common-img/contact-icon.svg" alt="" class="default-icon" />
+          <img src="../assets/images/common-img/x.svg" alt="" class="active-icon" />
+        </button>
+      </div>
+      <button class="btn back_toTop" type="button" aria-label="Back to top">
+        <img src="../assets/images/common-img/chevron-up-double.svg" alt="" />
+      </button>
+    </div>
+    <!-- ===== Modals (hidden until the user opens them) ===== -->
+    <div class="modal fade login_popup" id="loginModal" tabindex="-1" aria-labelledby="login-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="row gx-0">
+              <div class="col-lg-6 col-md-6">
+                <div class="left_blc">
+                  <img src="../assets/images/common-img/login-bg.png" alt="" loading="lazy" />
+                  <div class="lb_text"><h3>Login Now &amp; Create Your Dream Bucket list</h3></div>
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-6 order-first order-md-last">
+                <div class="right_blc">
+                  <div class="number_block comn_blc">
+                    <div class="top_blc">
+                      <div class="logo">
+                        <img src="../assets/images/common-img/logo.png" alt="Thomas Cook" width="202" height="36" loading="lazy" />
+                      </div>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <img src="../assets/images/common-img/x-close.svg" alt="" />
+                        Close
+                      </button>
+                    </div>
+
+                    <form class="cntr_blc login_cntr" data-login-step="identify" novalidate="">
+                      <div class="cb_top">
+                        <h5 id="login-title">Agent Log In</h5>
+                        <p>Welcome back!</p>
+                      </div>
+                      <div class="input_inr">
+                        <div class="input_blc phoneEmail_field">
+                          <input
+                            type="text"
+                            placeholder=" "
+                            class="form-control"
+                            id="login-identity"
+                            autocomplete="username"
+                            maxlength="100"
+                            aria-describedby="login-identity-error"
+                          />
+                          <label class="input_label" for="login-identity">Agent email or mobile no.</label>
+                        </div>
+                        <p class="form-error" id="login-identity-error" role="alert"></p>
+                      </div>
+                      <div class="cb_btm">
+                        <button class="btn btn_primary" type="submit" disabled="">Log In</button>
+                        <span>
+                          Trouble signing in? Call
+                          <a href="tel:18002099100">1800-2099-100</a>
+                        </span>
+                      </div>
+                    </form>
+
+                    <form class="cntr_blc login_cntr" data-login-step="otp" novalidate="" hidden="">
+                      <div class="cb_top">
+                        <h5>OTP verification</h5>
+                        <p>
+                          Enter OTP sent to
+                          <span data-otp-target=""></span>
+                          <a href="#login-identity" data-login-back="" aria-label="Change email or mobile">
+                            <img src="../assets/images/common-img/edit-02.svg" alt="" loading="lazy" />
+                          </a>
+                        </p>
+                      </div>
+                      <div class="cb_center">
+                        <div class="otp_fill">
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            class="form-control"
+                            aria-label="OTP digit 1"
+                            autocomplete="one-time-code"
+                          />
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            class="form-control"
+                            aria-label="OTP digit 2"
+                            autocomplete="off"
+                          />
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            class="form-control"
+                            aria-label="OTP digit 3"
+                            autocomplete="off"
+                          />
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            class="form-control"
+                            aria-label="OTP digit 4"
+                            autocomplete="off"
+                          />
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            class="form-control"
+                            aria-label="OTP digit 5"
+                            autocomplete="off"
+                          />
+                          <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            class="form-control"
+                            aria-label="OTP digit 6"
+                            autocomplete="off"
+                          />
+                        </div>
+                        <span class="otp_status" aria-live="polite" data-otp-status=""></span>
+                        <p class="demo-note">Demo: no OTP is sent – enter any 6 digits.</p>
+                      </div>
+                      <div class="cb_btm">
+                        <button class="btn btn_primary" type="submit" disabled="">Verify</button>
+                      </div>
+                    </form>
+
+                    <div class="cntr_blc login_cntr submit_successfully" data-login-step="success" hidden="">
+                      <div class="successfull_gif"><img src="../assets/images/common-img/successful.gif" alt="" loading="lazy" /></div>
+                      <div class="loggedIn_title">
+                        <h6 role="status">OTP checked.</h6>
+                        <p>
+                          This is a static demo: sign-in is not connected yet. The live site will sign you in through the Thomas Cook
+                          agent portal.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="bottm_blc"><span>© Thomas Cook 2026</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Customer ID (the agent books on behalf of this customer) -->
+    <div class="modal fade tc-modal" id="customerIdModal" tabindex="-1" aria-labelledby="customer-id-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title" id="customer-id-title">Change Customer ID</h2>
+            <button type="button" class="tc-modal__close" data-bs-dismiss="modal" aria-label="Close">
+              <img src="../assets/images/common-img/x-close.svg" alt="" />
+            </button>
+          </div>
+          <div class="modal-body">
+            <form class="customer-id-form" id="customer-id-form" novalidate>
+              <p class="text-muted">Bookings you make next will be made on behalf of this customer.</p>
+              <div class="form-field">
+                <div class="floating-control">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="customer-id-input"
+                    name="customerId"
+                    placeholder=" "
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="12"
+                    required
+                    data-pattern="^[A-Za-z0-9]{6,12}$"
+                    data-error="Enter a customer ID of 6–12 letters or numbers."
+                    aria-describedby="customer-id-hint customer-id-error"
+                  />
+                  <label class="form-label" for="customer-id-input">Customer ID</label>
+                </div>
+                <p class="form-hint" id="customer-id-hint">
+                  6 to 12 letters or numbers, as shown in the agent portal. Only the last 4 characters are shown here.
+                </p>
+                <p class="form-error" id="customer-id-error"></p>
+              </div>
+              <div class="customer-id-form__actions">
+                <button type="button" class="btn btn_primary_border" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn_primary">Save customer ID</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Toast message (common.js sets the text – showToast) -->
+    <div class="toast-container tc-toast-container" aria-live="polite" aria-atomic="true">
+      <div class="toast tc-toast tc-toast--info" id="site-toast" role="status">
+        <div class="tc-toast__body">
+          <img class="tc-toast__icon" src="../assets/images/common-img/alert-circle.svg" alt="" />
+          <div>
+            <p class="tc-toast__title" data-toast-title></p>
+            <p class="tc-toast__message" data-toast-message></p>
+          </div>
+          <button type="button" class="tc-toast__close" data-bs-dismiss="toast" aria-label="Dismiss notification">
+            <img src="../assets/images/common-img/x-close.svg" alt="" width="16" height="16" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Backdrop behind the mobile menu -->
+    <div class="custom-backdrop fade" id="menu-backdrop" hidden></div>
+    <!-- ===== Scripts: vendor libraries, then common.js, then this page ===== -->
+    <script src="../assets/library/jquery/jquery.js" defer></script>
+    <script src="../assets/library/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="../js/common.js?v=20261204" defer></script>
+  </body>
+</html>

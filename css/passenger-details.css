@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Thomas Cook Cruise – passenger-details.css
+   Styles used only by pages/passenger-details.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Checkout (passenger details and payment)
+   ========================================================================== */
+
+.panel__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+}
+
+.request-grid {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .request-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

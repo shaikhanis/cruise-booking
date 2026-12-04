@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Thomas Cook Cruise – faq.css
+   Styles used only by pages/faq.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Content pages
+   ========================================================================== */
+
+/* ---------- FAQ ---------- */
+.faq-layout {
+  max-width: 880px;
+}
+
+.faq-tools {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.faq-tools .choice span {
+  min-height: 40px;
+}
+
+.faq-tools__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
