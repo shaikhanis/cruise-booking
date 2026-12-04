@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Thomas Cook Cruise – destinations.css
+   Styles used only by pages/destinations.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Listings (destinations, cruise lines, ships)
+   ========================================================================== */
+
+/* ---------- Destination cards ---------- */
+.destination-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-700);
+}
+
+.destination-card__price {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.destination-card__price strong {
+  font-size: var(--font-size-lg);
+  color: var(--color-navy-900);
+}
+
+.destination-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

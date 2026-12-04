@@ -1,0 +1,438 @@
+/* ==========================================================================
+   Thomas Cook Cruise – cruise-details.css
+   Styles used only by pages/cruise-details.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Cruise details
+   ========================================================================== */
+
+.pdp-header__rating {
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Gallery ---------- */
+.gallery {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.gallery__main,
+.gallery__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  cursor: zoom-in;
+}
+
+.gallery__main-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.gallery__main:hover .gallery__main-image,
+.gallery__thumb:hover img {
+  transform: scale(1.04);
+}
+
+.gallery__open {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 34, 74, 0.78);
+  color: var(--color-white);
+  font: normal normal 500 14px / 20px var(--font-primary);
+  backdrop-filter: blur(4px);
+}
+
+.gallery__open img {
+  width: 16px;
+}
+
+.gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.gallery__thumb {
+  border-radius: var(--radius-md);
+}
+
+.gallery__thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery__more {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 34, 74, 0.6);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: 2fr 1fr;
+    align-items: stretch;
+  }
+
+  .gallery__main-image {
+    height: 100%;
+    max-height: 440px;
+  }
+
+  .gallery__thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery__thumb img {
+    height: 100%;
+  }
+}
+
+/* ---------- Lightbox (Bootstrap modal) ---------- */
+.tc-modal--gallery .modal-body {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.lightbox {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.lightbox__image {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: var(--Gray-Mode-50);
+  animation: tc-fade-in 300ms ease;
+}
+
+.lightbox__caption {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--Gray-Mode-700);
+}
+
+.lightbox__caption span {
+  color: var(--Gray-Mode-500);
+}
+
+.lightbox__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.lightbox__nav img {
+  width: 20px;
+  filter: brightness(0) invert(1);
+}
+
+.lightbox__strip {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  overflow-x: auto;
+  contain: paint;
+}
+
+@media (max-width: 575px) {
+  .lightbox {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lightbox__figure {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lightbox__nav--next {
+    justify-self: end;
+  }
+}
+
+/* ---------- Cabin details modal ---------- */
+.cabin-modal {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .cabin-modal {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cabin-modal__image {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.cabin-modal__subheading {
+  font-size: 16px;
+}
+
+.cabin-modal__meta {
+  font-size: 14px;
+  color: var(--Gray-Mode-600);
+}
+
+.cabin-modal__price strong {
+  color: var(--color-primary);
+}
+
+/* Itinerary header: expand/collapse buttons and the full-itinerary link */
+.pdp-section__actions a.link-button {
+  text-decoration: none;
+}
+
+/* ---------- Sticky section navigation ---------- */
+.section-tabs {
+  position: sticky;
+  top: var(--header-offset);
+  z-index: calc(var(--z-sticky) - 1);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-white);
+}
+
+.section-tabs__list {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  contain: paint;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.pdp-section:last-child {
+  border-bottom: 0;
+}
+
+.pdp-subheading {
+  margin-top: var(--space-8);
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+}
+
+.pdp-body {
+  padding-bottom: var(--space-8);
+}
+
+/* ---------- Overview ---------- */
+.quick-facts {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--space-6) 0;
+}
+
+@media (min-width: 768px) {
+  .quick-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.quick-facts div {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blue-50);
+}
+
+.quick-facts dt {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.quick-facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.highlight-list {
+  display: grid;
+  gap: var(--space-1) var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .highlight-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Ship ---------- */
+.ship-intro {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.ship-intro__media img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 768px) {
+  .ship-intro {
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+  }
+}
+
+.amenity-list {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .amenity-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.amenity-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+/* Deck information tabs */
+.deck-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Cabins ---------- */
+.cabin-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cabin-card__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.cabin-card__amount {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.cabin-card__amount s {
+  margin-right: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Pricing ---------- */
+.pricing-block {
+  margin-top: var(--space-6);
+}
+
+.pricing-block__title {
+  margin-bottom: var(--space-3);
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.sailing-list {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.sailing-option {
+  position: relative;
+}
+
+.sailing-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.sailing-option__box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.sailing-option__date {
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.sailing-option input:checked + .sailing-option__box {
+  border-color: var(--color-blue-600);
+  background-color: var(--color-blue-50);
+  box-shadow: inset 0 0 0 1px var(--color-blue-600);
+}
+
+.cabin-card__info {
+  font-size: 14px;
+}
+
+@media (min-width: 992px) {
+  /* The summary sits below both the site header and the sticky section tabs */
+  .pdp-body .page-with-aside__aside {
+    top: calc(var(--header-offset) + 68px);
+  }
+}

@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Thomas Cook Cruise – tour-details.css
+   Styles used only by pages/tour-details.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Tour / itinerary details
+   ========================================================================== */
+
+/* ---------- Trip summary strip ---------- */
+.tour-summary {
+  margin-top: var(--space-6);
+}
+
+.tour-summary__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--Blue-blue-1);
+}
+
+.tour-summary__list div {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.tour-summary__list dt {
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.tour-summary__list dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+/* ---------- Body ---------- */
+.tour-body {
+  padding-bottom: var(--space-12);
+}
+
+/* Full width here, so three port cards per row on large screens */
+@media (min-width: 1200px) {
+  .tour-body .port-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Route with map ---------- */
+.tour-route {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.tour-route__map {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 992px) {
+  .tour-route {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Call to action ---------- */
+.tour-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--Blue-blue-10));
+  color: var(--color-white);
+}
+
+.tour-cta h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-white);
+}
+
+.tour-cta p {
+  margin: 0;
+  color: var(--Blue-blue-3);
+}
+
+.tour-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.tour-cta .btn_primary_border {
+  border-color: var(--color-white);
+  background: transparent;
+  color: var(--color-white);
+}
+
+.tour-cta .btn_primary {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-black);
+}
+
+@media (max-width: 575px) {
+  .tour-cta {
+    padding: var(--space-5);
+  }
+
+  .tour-cta__actions,
+  .tour-cta__actions .btn {
+    width: 100%;
+  }
+}

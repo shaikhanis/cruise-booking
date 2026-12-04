@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-label="Photo unavailable">
+  <!-- Neutral fallback shown when a cruise photo fails to load -->
+  <rect width="640" height="400" fill="#EDF3FB"/>
+  <g fill="none" stroke="#8EAFDD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 232h140l-20 34H270z"/>
+    <path d="M276 232v-34h88v34"/>
+    <path d="M300 198v-22h40v22"/>
+    <path d="M232 290c16 10 32 10 48 0 16 10 32 10 48 0 16 10 32 10 48 0 16 10 32 10 48 0"/>
+  </g>
+</svg>

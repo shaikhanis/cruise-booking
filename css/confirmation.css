@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Thomas Cook Cruise – confirmation.css
+   Styles used only by pages/confirmation.html. Loaded after common.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Booking result (confirmation and failure)
+   ========================================================================== */
+
+.result-banner--success {
+  border-color: #b8e0c8;
+  background-color: var(--color-success-100);
+}
+
+.result-banner--success .result-banner__title {
+  color: var(--color-success-700);
+}
+
+.result-cruise-name {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.result-cabin {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.result-cabin img {
+  width: 120px;
+  border-radius: var(--radius-md);
+}
+
+.next-steps li + li {
+  margin-top: var(--space-2);
+}
